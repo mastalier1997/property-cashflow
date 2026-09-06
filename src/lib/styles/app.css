@@ -1,0 +1,12 @@
+body { margin: 0; background: #161826; color: #e9e9ed; font-family: 'Inter', system-ui, sans-serif; font-size: 13px; }
+* { box-sizing: border-box; }
+input, select, textarea, button { font-family: inherit; }
+input[type='range'] { -webkit-appearance: none; appearance: none; width: 100%; height: 18px; background: transparent; cursor: ew-resize; }
+input[type='range']::-webkit-slider-runnable-track { height: 2px; background: #3f424d; }
+input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 11px; height: 11px; margin-top: -4.5px; border-radius: 50%; background: #cfd3e5; border: 0; }
+input[type='range']:hover::-webkit-slider-thumb { background: #b5abfc; }
+input[type='range']::-moz-range-track { height: 2px; background: #3f424d; }
+input[type='range']::-moz-range-thumb { width: 11px; height: 11px; border: 0; border-radius: 50%; background: #cfd3e5; }
+input[type='range']:focus-visible { outline: 2px solid #9184d9; outline-offset: 3px; }
+::placeholder { color: #9397ab; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
