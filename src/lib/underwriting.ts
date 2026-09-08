@@ -127,7 +127,10 @@ export interface Flag {
 
 /* ---------- mock cases ---------- */
 
-export function caseClean(): Case {
+export type Kase = 'meidling' | 'favoriten' | 'margareten' | 'donaustadt' | 'ottakring';
+export const KASE_ORDER: Kase[] = ['meidling', 'favoriten', 'margareten', 'donaustadt', 'ottakring'];
+
+export function caseMeidling(): Case {
 	return {
 		label: '1120 Wien / Meidling',
 		f: {
@@ -152,7 +155,7 @@ export function caseClean(): Case {
 	};
 }
 
-export function caseFlagged(): Case {
+export function caseFavoriten(): Case {
 	return {
 		label: '1100 Wien / Favoriten',
 		f: {
@@ -178,11 +181,98 @@ export function caseFlagged(): Case {
 	};
 }
 
-export function listingText(k: 'clean' | 'flagged'): string {
-	if (k === 'flagged') {
-		return 'ANLEGERWOHNUNG 1100 WIEN — 2 Zimmer, ca. 41 m², Erdgeschoss\n\nKaufpreis € 198.500,-\n\nErstbezug nach Generalsanierung 2021. Ruhige Lage, Nähe Reumannplatz, U1 in 6 Minuten.\nDie Wohnung ist unbefristet vermietet, Mietzins jederzeit anhebbar. Aktuelle Nettomiete € 430,-.\nBetriebskosten inkl. Rücklage ca. € 168,- monatlich. Gasetagenheizung.\nKeine Rücklage nötig, Haus wurde 2020 saniert.\n\nProvision: 3,6 % des Kaufpreises zzgl. 20 % USt. Doppelmaklertätigkeit möglich.\nVerkauf durch Privatperson.\n\nEnergieausweis: in Ausarbeitung.\nBaujahr: auf Anfrage.';
+export function caseMargareten(): Case {
+	return {
+		label: '1050 Wien / Margareten',
+		f: {
+			preis: 315000, flaeche: 68, zimmer: 3, stock: 2, baujahr: 1904, ort: '1050 Wien / Margareten',
+			lift: 'no', keller: 'yes', balkon: 'no', parkplatz: 'no', moebliert: 'no',
+			heizung: 'Gas', hwb: 142.6, fgee: 2.1,
+			bk: 189, ruecklage: 58, ruecklageInBk: false,
+			makler: 3.0, vertrag: 1.5, verkaeufer: 'agency', doppelmakler: 'no', nahe: 'no',
+			tenancy: false, mieteNetto: null, leaseEnd: null, mieteMoebliert: 'no'
+		},
+		a: {
+			miete: 880, ltv: 65, zins: 3.9, laufzeit: 25, leerstand: 5, instand: 70,
+			verwaltung: 0, steuer: 42, wertsteig: 2.0, halten: 12, resident: true
+		},
+		market: { lo: 12.9, hi: 15.6 },
+		provider: { name: 'claude-sonnet-4.5', timing: 'answered in 2.7 s, 17 of 21 fields', fallback: false },
+		claims: [
+			{ q: '„Hofseitig ruhig, keine Lärmbelastung."', why: 'Unverifiable from the text. Margareten courtyards carry Gastgarten noise until late — check the Lärmkarte and visit after 20:00.' },
+			{ q: '„Instandhaltungsrücklage € 58,- monatlich."', why: 'That is a rate, not a balance. On a 1904 Zinshaus the balance is what decides whether the next Dachsanierung arrives as a Sonderumlage.' }
+		]
+	};
+}
+
+export function caseDonaustadt(): Case {
+	return {
+		label: '1220 Wien / Donaustadt',
+		f: {
+			preis: 398000, flaeche: 62, zimmer: 2, stock: 5, baujahr: 2019, ort: '1220 Wien / Donaustadt',
+			lift: 'yes', keller: 'yes', balkon: 'yes', parkplatz: 'yes', moebliert: 'no',
+			heizung: 'Fernwärme', hwb: 28.4, fgee: 0.71,
+			bk: 148, ruecklage: 34, ruecklageInBk: false,
+			makler: 0, vertrag: 1.5, verkaeufer: 'agency', doppelmakler: 'no', nahe: 'no',
+			tenancy: false, mieteNetto: null, leaseEnd: null, mieteMoebliert: 'no'
+		},
+		a: {
+			miete: 1020, ltv: 70, zins: 3.8, laufzeit: 30, leerstand: 4, instand: 30,
+			verwaltung: 3.5, steuer: 42, wertsteig: 1.6, halten: 12, resident: true
+		},
+		market: { lo: 14.6, hi: 17.4 },
+		provider: { name: 'claude-sonnet-4.5', timing: 'answered in 2.2 s, 20 of 21 fields', fallback: false },
+		claims: [
+			{ q: '„Provisionsfrei vom Bauträger."', why: 'True for your Nebenkosten, but the distribution cost is inside the Kaufpreis. Compare against resale units in the same Bauteil, not against agency stock.' },
+			{ q: '„Mietprognose € 1.020,- netto."', why: 'A Bauträger projection, not a signed lease. If there is an Erstvermietungsgarantie, read how many months it actually covers.' }
+		]
+	};
+}
+
+export function caseOttakring(): Case {
+	return {
+		label: '1160 Wien / Ottakring',
+		f: {
+			preis: 165000, flaeche: null, zimmer: 2, stock: 1, baujahr: null, ort: '1160 Wien / Ottakring',
+			lift: null, keller: null, balkon: 'no', parkplatz: 'no', moebliert: 'no',
+			heizung: 'Elektro', hwb: null, fgee: null,
+			bk: 121, ruecklage: null, ruecklageInBk: false,
+			makler: 0, vertrag: 1.5, verkaeufer: 'private', doppelmakler: 'no', nahe: null,
+			tenancy: false, mieteNetto: null, leaseEnd: null, mieteMoebliert: 'no'
+		},
+		a: {
+			miete: 620, ltv: 75, zins: 4.5, laufzeit: 25, leerstand: 8, instand: 60,
+			verwaltung: 0, steuer: 42, wertsteig: 1.0, halten: 12, resident: true
+		},
+		market: { lo: 13.0, hi: 15.8 },
+		provider: { name: 'not run yet', timing: 'listing pasted, extraction pending', fallback: false },
+		claims: [
+			{ q: '„Fläche laut Verkäufer ca. 45–50 m²."', why: 'A five-square-metre range is a 10% swing on every per-m² figure in this report. Only the Nutzwertgutachten settles it.' },
+			{ q: '„Baujahr ca. 1911."', why: 'If the building is pre-1945 the Richtwertmietzins caps what you can charge. „Ca." is not a Baujahr.' }
+		]
+	};
+}
+
+export function allCases(): Record<Kase, Case> {
+	return {
+		meidling: caseMeidling(), favoriten: caseFavoriten(), margareten: caseMargareten(),
+		donaustadt: caseDonaustadt(), ottakring: caseOttakring()
+	};
+}
+
+export function listingText(k: Kase): string {
+	switch (k) {
+		case 'margareten':
+			return 'ALTBAUWOHNUNG 1050 WIEN MARGARETEN — 3 Zimmer, 68 m², 2. Stock (kein Lift)\n\nKaufpreis € 315.000,-\n\nBaujahr 1904, Gaskombitherme, Kellerabteil, hofseitig ruhig, keine Lärmbelastung.\nBetriebskosten € 189,- monatlich, Instandhaltungsrücklage € 58,- monatlich.\nHWB 142,6 kWh/m²a, fGEE 2,1 (Energieausweis 2022).\n\nDerzeit leerstehend, Übergabe kurzfristig.\nProvision: 3 % des Kaufpreises zzgl. 20 % USt. Verkauf über Maklerbüro.';
+		case 'donaustadt':
+			return 'NEUBAU-ANLEGERWOHNUNG 1220 WIEN — 2 Zimmer, 62 m², 5. Stock mit Lift\n\nKaufpreis € 398.000,- — provisionsfrei vom Bauträger\n\nBaujahr 2019, Fernwärme, Loggia 8 m², Kellerabteil, Tiefgaragenplatz inklusive.\nBetriebskosten € 148,- monatlich, Rücklage € 34,- monatlich (gesondert).\nHWB 28,4 kWh/m²a, fGEE 0,71.\n\nErstvermietung ab sofort möglich. Mietprognose € 1.020,- netto.';
+		case 'ottakring':
+			return 'SANIERUNGSBEDÜRFTIGE WOHNUNG 1160 WIEN OTTAKRING — 2 Zimmer, 1. Stock\n\nKaufpreis € 165.000,-\n\nBaujahr ca. 1911. Elektroheizung. Fläche laut Verkäufer ca. 45–50 m².\nBetriebskosten € 121,- monatlich.\n\nEnergieausweis wird nachgereicht. Verkauf durch Privatperson, provisionsfrei.';
+		case 'favoriten':
+			return 'ANLEGERWOHNUNG 1100 WIEN — 2 Zimmer, ca. 41 m², Erdgeschoss\n\nKaufpreis € 198.500,-\n\nErstbezug nach Generalsanierung 2021. Ruhige Lage, Nähe Reumannplatz, U1 in 6 Minuten.\nDie Wohnung ist unbefristet vermietet, Mietzins jederzeit anhebbar. Aktuelle Nettomiete € 430,-.\nBetriebskosten inkl. Rücklage ca. € 168,- monatlich. Gasetagenheizung.\nKeine Rücklage nötig, Haus wurde 2020 saniert.\n\nProvision: 3,6 % des Kaufpreises zzgl. 20 % USt. Doppelmaklertätigkeit möglich.\nVerkauf durch Privatperson.\n\nEnergieausweis: in Ausarbeitung.\nBaujahr: auf Anfrage.';
+		default:
+			return 'EIGENTUMSWOHNUNG 1120 WIEN MEIDLING — 2 Zimmer, 54 m², 3. Liftstock\n\nKaufpreis € 269.000,-\n\nBaujahr 1978, Fernwärme, Lift, Kellerabteil, Süd-Balkon 6 m².\nBetriebskosten € 132,- monatlich, Instandhaltungsrücklage € 41,- monatlich (gesondert ausgewiesen).\nHWB 78,4 kWh/m²a, fGEE 1,12 (Energieausweis 2016).\nFenster 2019 komplett getauscht.\nMietzins frei vereinbar, kein Richtwertmietzins anwendbar.\nInstandhaltungsrücklage laut Verwaltung ausreichend dotiert.\n\nDerzeit leerstehend, Übergabe nach Vereinbarung.\nProvision: 3 % des Kaufpreises zzgl. 20 % USt. Verkauf über Maklerbüro.';
 	}
-	return 'EIGENTUMSWOHNUNG 1120 WIEN MEIDLING — 2 Zimmer, 54 m², 3. Liftstock\n\nKaufpreis € 269.000,-\n\nBaujahr 1978, Fernwärme, Lift, Kellerabteil, Süd-Balkon 6 m².\nBetriebskosten € 132,- monatlich, Instandhaltungsrücklage € 41,- monatlich (gesondert ausgewiesen).\nHWB 78,4 kWh/m²a, fGEE 1,12 (Energieausweis 2016).\nFenster 2019 komplett getauscht.\nMietzins frei vereinbar, kein Richtwertmietzins anwendbar.\nInstandhaltungsrücklage laut Verwaltung ausreichend dotiert.\n\nDerzeit leerstehend, Übergabe nach Vereinbarung.\nProvision: 3 % des Kaufpreises zzgl. 20 % USt. Verkauf über Maklerbüro.';
 }
 
 /* ---------- formatting ---------- */

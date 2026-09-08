@@ -1,27 +1,31 @@
 <script lang="ts">
 	import {
-		caseClean, caseFlagged, listingText, calc, hold, rules, chart,
+		allCases, listingText, KASE_ORDER, calc, hold, rules, chart,
 		eur, eurS, pc, plural, niceStep,
-		type Case, type Facts, type Assumptions, type Severity
+		type Case, type Facts, type Assumptions, type Severity, type Kase
 	} from '$lib/underwriting';
 
-	type Kase = 'clean' | 'flagged';
-	type Screen = 'input' | 'result';
+	type Screen = 'list' | 'input' | 'result';
 	type Phase = 'paste' | 'extracting' | 'extracted';
+	type SortKey = 'label' | 'price' | 'sqm' | 'rent' | 'cf' | 'gap' | 'flags';
 
 	// ponytail: structuredClone snapshot for the "vs listed" slider tick/delta — not reactive on purpose.
-	const initial = { clean: caseClean(), flagged: caseFlagged() };
+	const initial = allCases();
 	const orig = structuredClone(initial);
 
-	let data = $state<{ clean: Case; flagged: Case }>(structuredClone(initial));
-	let kase = $state<Kase>('clean');
-	let screen = $state<Screen>('input');
-	let phase = $state<Phase>('paste');
+	let data = $state<Record<Kase, Case>>(structuredClone(initial));
+	let kase = $state<Kase>('meidling');
+	let screen = $state<Screen>('list');
+	// Ottakring starts unanalysed (pasted but not yet run) — matches the design's default state.
+	let phases = $state<Record<Kase, Phase>>({ meidling: 'extracted', favoriten: 'extracted', margareten: 'extracted', donaustadt: 'extracted', ottakring: 'paste' });
 	let sweep = $state<'rent' | 'price'>('price');
-	let paste = $state(listingText('clean'));
+	let pastes = $state<Record<Kase, string>>(Object.fromEntries(KASE_ORDER.map((id) => [id, listingText(id)])) as Record<Kase, string>);
 	let checked = $state<Record<string, boolean>>({});
 	let showMarketBand = $state(true);
+	let sortKey = $state<SortKey>('cf');
+	let sortDir = $state<1 | -1>(-1);
 
+	const phase = $derived(phases[kase]);
 	const cur = $derived(data[kase]);
 	const origCur = $derived(orig[kase]);
 	const c = $derived(calc(cur.f, cur.a));
@@ -34,15 +38,17 @@
 
 	const sevColor: Record<Severity, string> = { blocker: '#d2cefd', warning: '#cfd3e5', note: '#9397ab', positive: '#9397ab' };
 
-	function switchCase(k: Kase) {
-		kase = k;
-		paste = listingText(k);
-		if (phase !== 'paste') phase = 'extracted';
+	function openListing(id: Kase) {
+		kase = id;
+		// 'input' also covers 'extracting' — reopening mid-run should show the progress
+		// screen again, not jump straight to a Result that isn't ready yet.
+		screen = phases[id] === 'extracted' ? 'result' : 'input';
 	}
 
 	function analyse() {
-		phase = 'extracting';
-		setTimeout(() => (phase = 'extracted'), 1400);
+		const id = kase;
+		phases[id] = 'extracting';
+		setTimeout(() => (phases[id] = 'extracted'), 1400);
 	}
 
 	// ponytail: `any`-cast field access — setF/setA plus the fieldValue/sliderValue/sliderOrig
@@ -261,6 +267,101 @@
 			c.nk.map((x, i) => ({ k: x.k, v: x.v, fill: ['#423a6a', '#5d5294', '#796cbf', '#3f424d', '#292b31', '#9397ab'][i] }))
 		)
 	);
+
+	const objectLine = $derived(
+		screen === 'list'
+			? KASE_ORDER.length + ' listings'
+			: cur.label + ' — ' + (c.hasArea ? cur.f.flaeche + ' m²' : 'Wohnfläche not stated') + ', ' + (cur.f.zimmer === null ? 'Zimmer not stated' : cur.f.zimmer + ' Zimmer')
+	);
+
+	/* ---------- listings comparison table ---------- */
+
+	const LIST_COLS = 'minmax(0,1.5fr) minmax(0,96px) minmax(0,44px) minmax(0,74px) minmax(0,88px) minmax(0,100px) minmax(0,120px) minmax(0,1.1fr)';
+
+	function chip(label: string, strong: boolean) {
+		return { label, style: `border:1px solid ${strong ? '#5d5294' : '#3f424d'}; border-radius:3px; padding:1px 6px; font-size:11px; color:${strong ? '#d2cefd' : '#9397ab'};` };
+	}
+
+	interface ListRow {
+		id: Kase; analysed: boolean; label: string; meta: string; edge: string;
+		numStyle: string; priceTxt: string; areaTxt: string; sqmTxt: string; rentTxt: string;
+		cfTxt: string; cfStyle: string; gapTxt: string; gapSub: string;
+		chips: { label: string; style: string }[];
+		sortVals: Record<SortKey, string | number | null>;
+	}
+
+	function buildListRows(): ListRow[] {
+		const muted = 'text-align:right; font-variant-numeric:tabular-nums lining-nums; font-size:12.5px; color:#9397ab;';
+		const live = 'text-align:right; font-variant-numeric:tabular-nums lining-nums; font-size:12.5px; color:#e4e7f5;';
+		return KASE_ORDER.map((id) => {
+			const cs = data[id];
+			const cf2 = cs.f, ca = cs.a;
+			const analysed = phases[id] !== 'paste';
+			const cc = calc(cf2, ca);
+			const fl = rules(cf2, ca, cc);
+			const nb = fl.filter((x) => x.sev === 'blocker').length;
+			const nw = fl.filter((x) => x.sev === 'warning').length;
+			const g = cc.bePrice - cf2.preis;
+			const gPct = (g / cf2.preis) * 100;
+			const chips = analysed
+				? [nb ? chip(nb + (nb === 1 ? ' blocker' : ' blockers'), true) : chip('no blockers', false)]
+						.concat(nw ? [chip(nw + (nw === 1 ? ' warning' : ' warnings'), false)] : [])
+						.concat(cs.provider.fallback ? [chip('fallback parser', true)] : [])
+				: [{ label: 'not analysed', style: 'border:1px dashed #7969b8; border-radius:3px; padding:1px 6px; font-size:11px; color:#b5abfc; background:repeating-linear-gradient(135deg,#292b31 0 5px,#2b2741 5px 10px);' }];
+			const meta = [
+				cf2.baujahr === null ? 'Baujahr not stated' : 'Baujahr ' + cf2.baujahr,
+				cf2.heizung,
+				cf2.zimmer === null ? 'Zimmer not stated' : cf2.zimmer + ' Zimmer',
+				cf2.tenancy ? 'sitting tenant' : 'vacant'
+			].join(' · ');
+			return {
+				id, analysed, label: cs.label, meta,
+				edge: analysed ? (nb ? '#9184d9' : '#292b31') : '#3f424d',
+				numStyle: analysed ? live : muted,
+				priceTxt: eur(cf2.preis),
+				areaTxt: cc.hasArea ? String(cf2.flaeche) : '—',
+				sqmTxt: cc.hasArea ? eur(cf2.preis / cc.area) : '—',
+				rentTxt: analysed ? eur(ca.miete) : '—',
+				cfTxt: analysed ? eurS(cc.cf) : '—',
+				cfStyle: `text-align:right; font-variant-numeric:tabular-nums lining-nums; font-size:13.5px; color:${analysed ? '#f3f5fe' : '#9397ab'};`,
+				gapTxt: analysed ? pc(gPct, 0) : '—',
+				gapSub: analysed ? eur(cc.bePrice) : 'run extraction',
+				chips,
+				sortVals: {
+					label: cs.label, price: cf2.preis, sqm: cc.hasArea ? cf2.preis / cc.area : null,
+					rent: analysed ? ca.miete : null, cf: analysed ? cc.cf : null, gap: analysed ? gPct : null,
+					// one blocker outranks any number of warnings for sort purposes
+					flags: nb * 10 + nw
+				}
+			};
+		});
+	}
+
+	const listRows = $derived(
+		buildListRows().sort((x, y) => {
+			if (x.analysed !== y.analysed) return x.analysed ? -1 : 1;
+			const av = x.sortVals[sortKey];
+			const bv = y.sortVals[sortKey];
+			if (typeof av === 'string') return sortDir * av.localeCompare(bv as string);
+			return sortDir * ((av === null ? -Infinity : av) - (bv === null ? -Infinity : (bv as number)));
+		})
+	);
+
+	const listHead = $derived(
+		([
+			['Object', 'label', 'left'], ['Kaufpreis', 'price', 'right'], ['m²', null, 'right'],
+			['€/m²', 'sqm', 'right'], ['Nettomiete', 'rent', 'right'], ['Cash flow', 'cf', 'right'],
+			['Break-even vs asking', 'gap', 'right'], ['Flags', 'flags', 'right']
+		] as [string, SortKey | null, 'left' | 'right'][]).map(([label, key, align]) => ({
+			label,
+			onSort: key ? () => { sortDir = sortKey === key ? (-sortDir as 1 | -1) : (key === 'label' ? 1 : -1); sortKey = key; } : () => {},
+			style: `cursor:${key ? 'pointer' : 'default'}; border:0; background:transparent; padding:0; text-align:${align}; font-size:11px; letter-spacing:0.01em; color:${key && key === sortKey ? '#e4e7f5' : '#9397ab'}; ${align === 'right' ? 'justify-self:end;' : ''}`
+		}))
+	);
+
+	const sortLabel: Record<SortKey, string> = { label: 'object', price: 'Kaufpreis', sqm: '€/m²', rent: 'Nettomiete', cf: 'cash flow', gap: 'break-even gap', flags: 'blockers' };
+	const listFoot = $derived('Sorted by ' + sortLabel[sortKey] + (sortDir < 0 ? ', descending' : ', ascending') + '. Un-analysed listings stay at the bottom.');
+	const listIntro = 'Every listing pasted so far, underwritten on the same assumptions. Cash flow is month one after Annuität; break-even is the price at which it reaches zero. Open one to edit its fields.';
 </script>
 
 <svelte:head>
@@ -268,35 +369,64 @@
 </svelte:head>
 
 <div style="min-height:100vh; background:#161826; font-variant-numeric:tabular-nums lining-nums;">
-	<div style="position:sticky; top:0; z-index:10; display:flex; align-items:baseline; gap:22.4px; padding:9px 20px 8px; background:#161826; border-bottom:1px solid #292b31;">
-		<div style="display:flex; align-items:baseline; gap:8.4px;">
-			<span style="font-weight:500; font-size:13px; letter-spacing:-0.01em;">Prüfbericht</span>
-			<span style="color:#9397ab; font-size:12px;">
-				{cur.label} — {c.hasArea ? cur.f.flaeche + ' m²' : 'Wohnfläche not stated'}, {cur.f.zimmer === null ? 'Zimmer not stated' : cur.f.zimmer + ' Zimmer'}
-			</span>
-		</div>
+	<div style="position:sticky; top:0; z-index:10; display:flex; align-items:center; gap:11.2px; padding:9px 20px 8px; background:#161826; border-bottom:1px solid #292b31;">
+		<button type="button" onclick={() => (screen = 'list')} style="cursor:pointer; border:0; background:transparent; padding:0; font-weight:500; font-size:13px; letter-spacing:-0.01em; color:{screen === 'list' ? '#e9e9ed' : '#9397ab'};">Prüfbericht</button>
+		{#if screen !== 'list'}
+			<span style="color:#3f424d; font-size:12px;">/</span>
+		{/if}
+		<span style="color:#9397ab; font-size:12px;">{objectLine}</span>
 		<div style="flex:1;"></div>
-		<div style="display:flex; gap:2px; border:1px solid #3f424d; border-radius:4px; padding:2px;">
-			<button type="button" onclick={() => (screen = 'input')} style="cursor:pointer; border:0; border-radius:3px; padding:3px 9px; font-size:11.5px; background:{screen === 'input' ? '#3f424d' : 'transparent'}; color:{screen === 'input' ? '#f3f5fe' : '#9397ab'};">Input</button>
-			<button type="button" onclick={() => (screen = 'result')} style="cursor:pointer; border:0; border-radius:3px; padding:3px 9px; font-size:11.5px; background:{screen === 'result' ? '#3f424d' : 'transparent'}; color:{screen === 'result' ? '#f3f5fe' : '#9397ab'};">Result</button>
-		</div>
-		<div style="display:flex; align-items:baseline; gap:8.4px;">
-			<span style="color:#9397ab; font-size:11px;">Object</span>
+		{#if screen !== 'list'}
 			<div style="display:flex; gap:2px; border:1px solid #3f424d; border-radius:4px; padding:2px;">
-				<button type="button" onclick={() => switchCase('clean')} style="cursor:pointer; border:0; border-radius:3px; padding:3px 9px; font-size:11.5px; background:{kase === 'clean' ? '#3f424d' : 'transparent'}; color:{kase === 'clean' ? '#f3f5fe' : '#9397ab'};">1120 Meidling</button>
-				<button type="button" onclick={() => switchCase('flagged')} style="cursor:pointer; border:0; border-radius:3px; padding:3px 9px; font-size:11.5px; background:{kase === 'flagged' ? '#3f424d' : 'transparent'}; color:{kase === 'flagged' ? '#f3f5fe' : '#9397ab'};">1100 Favoriten</button>
+				<button type="button" onclick={() => (screen = 'input')} style="cursor:pointer; border:0; border-radius:3px; padding:3px 9px; font-size:11.5px; background:{screen === 'input' ? '#3f424d' : 'transparent'}; color:{screen === 'input' ? '#f3f5fe' : '#9397ab'};">Input</button>
+				<button type="button" onclick={() => (screen = 'result')} style="cursor:pointer; border:0; border-radius:3px; padding:3px 9px; font-size:11.5px; background:{screen === 'result' ? '#3f424d' : 'transparent'}; color:{screen === 'result' ? '#f3f5fe' : '#9397ab'};">Result</button>
 			</div>
-		</div>
+		{/if}
 	</div>
+
+	{#if screen === 'list'}
+		<div style="max-width:1440px; margin:0 auto; padding:22.4px 20px 80px;">
+			<h4 style="margin:0 0 4px; font-size:20px;">Listings</h4>
+			<p style="margin:0 0 16.8px; color:#9397ab; font-size:13px; max-width:66ch;">{listIntro}</p>
+			<div style="display:grid; grid-template-columns:{LIST_COLS}; align-items:end; gap:11.2px; padding:0 11.2px 4px; border-bottom:1px solid #3f424d;">
+				{#each listHead as h}
+					<button type="button" onclick={h.onSort} style={h.style}>{h.label}</button>
+				{/each}
+			</div>
+			{#each listRows as r}
+				<div role="button" tabindex="0" onclick={() => openListing(r.id)} onkeydown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), openListing(r.id))} style="display:grid; grid-template-columns:{LIST_COLS}; align-items:baseline; gap:11.2px; padding:9px 11.2px; border-bottom:1px solid #232532; cursor:pointer; border-left:2px solid {r.edge};">
+					<div>
+						<div style="font-size:13.5px; color:#f3f5fe;">{r.label}</div>
+						<div style="color:#9397ab; font-size:11px; margin-top:1.4px;">{r.meta}</div>
+					</div>
+					<span style={r.numStyle}>{r.priceTxt}</span>
+					<span style={r.numStyle}>{r.areaTxt}</span>
+					<span style={r.numStyle}>{r.sqmTxt}</span>
+					<span style={r.numStyle}>{r.rentTxt}</span>
+					<span style={r.cfStyle}>{r.cfTxt}</span>
+					<div>
+						<div style={r.numStyle}>{r.gapTxt}</div>
+						<div style="color:#9397ab; font-size:11px; text-align:right;">{r.gapSub}</div>
+					</div>
+					<div style="display:flex; flex-wrap:wrap; gap:4px; justify-content:flex-end;">
+						{#each r.chips as chp}
+							<span style={chp.style}>{chp.label}</span>
+						{/each}
+					</div>
+				</div>
+			{/each}
+			<p style="margin:16.8px 0 0; color:#9397ab; font-size:11.5px;">{listFoot}</p>
+		</div>
+	{/if}
 
 	{#if screen === 'input' && phase === 'paste'}
 		<div style="max-width:760px; margin:0 auto; padding:56px 20px 80px;">
 			<h4 style="margin:0 0 4px; font-size:20px;">Paste listing</h4>
 			<p style="margin:0 0 16.8px; color:#9397ab; font-size:13px; max-width:60ch;">Full text of the Inserat — description, Objektdaten table, Betriebskosten, Provision. Images and contact blocks can stay in; they are ignored.</p>
-			<textarea bind:value={paste} spellcheck="false" style="width:100%; min-height:340px; resize:vertical; padding:11.2px 12px; background:#232532; color:#e4e7f5; border:1px solid #3f424d; border-radius:4px; font-size:12.5px; line-height:1.6;"></textarea>
+			<textarea value={pastes[kase]} onchange={(e) => (pastes[kase] = (e.target as HTMLTextAreaElement).value)} spellcheck="false" style="width:100%; min-height:340px; resize:vertical; padding:11.2px 12px; background:#232532; color:#e4e7f5; border:1px solid #3f424d; border-radius:4px; font-size:12.5px; line-height:1.6;"></textarea>
 			<div style="display:flex; align-items:center; gap:16.8px; margin-top:11.2px;">
 				<button type="button" class="btn btn-primary" onclick={analyse} style="font-size:13px; padding:7px 14px;">Analyse listing</button>
-				<span style="color:#9397ab; font-size:11.5px;">Extraction runs against {kase === 'flagged' ? 'the primary model, then a local parser if it times out' : 'claude-sonnet-4.5'}</span>
+				<span style="color:#9397ab; font-size:11.5px;">Extraction runs against {kase === 'favoriten' ? 'the primary model, then a local parser if it times out' : 'claude-sonnet-4.5'}</span>
 			</div>
 		</div>
 	{/if}

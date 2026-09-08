@@ -47,7 +47,13 @@ this should go through the Zod schema so a malformed field can't silently corrup
 
 ## 4. No persistence (Phase 6)
 
-No localStorage save, no comparison table, no JSON export/import. Not started.
+The comparison table itself now exists — a "Listings" screen (sortable by any column,
+un-analysed listings sink to the bottom) ported from a design update, covering 5 mock
+cases. But it's still in-memory mock data, not real saved analyses: no localStorage,
+no JSON export/import, and pasting a 6th listing has nowhere to go (`KASE_ORDER` is a
+fixed 5-entry array in `underwriting.ts`, not an open collection). Turning this into
+real persistence means keying saved analyses by a hash of the listing text and
+replacing `KASE_ORDER`/`Kase` (a closed union) with an open `id: string` scheme.
 
 ## 5. No write-up call (Phase 5)
 
@@ -76,8 +82,10 @@ done:
   text carries it, but worth revisiting if flags become denser.
 - Pick-field and switch-field groups use `<span>` instead of `<fieldset>/<legend>`
   grouping — acceptable for now, revisit if the extracted-fields form grows.
-- Comparison table (Phase 6) accessibility guidance (sortable `<th>`, scroll region)
-  doesn't apply yet since the table doesn't exist.
+- The new Listings screen is a CSS grid of `<button>`-per-cell, not a real `<table>`
+  with `<th scope="col">`/`aria-sort` as the a11y review recommended, and doesn't wrap
+  in an `overflow-x` scroll region for narrow viewports — matches the design canvas
+  exactly, but the semantic-table upgrade is still open.
 - Slider thumb touch target (24px min, WCAG 2.5.8) not verified on mobile viewports.
 
 ## 8. Not tested on mobile / narrow viewports
