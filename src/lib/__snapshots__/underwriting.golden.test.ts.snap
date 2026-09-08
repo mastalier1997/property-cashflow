@@ -1,0 +1,1287 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`golden: mock domain math per case > donaustadt: calc() 1`] = `
+{
+  "area": 62,
+  "bePrice": 269644.54337865557,
+  "beRent": 1472.602356617141,
+  "cf": -418.6571798708553,
+  "cfTax": -250.34917987085532,
+  "depr": 398,
+  "equity": 151001.2,
+  "grossYield": 3.0753768844221105,
+  "hasArea": true,
+  "interest": 882.2333333333333,
+  "loan": 278600,
+  "mgmt": 35.7,
+  "netYield": 2.456697048332267,
+  "nk": [
+    {
+      "k": "Grunderwerbsteuer",
+      "n": "3.5%",
+      "v": 13930.000000000002,
+    },
+    {
+      "k": "Grundbucheintragung",
+      "n": "1.1%",
+      "v": 4378,
+    },
+    {
+      "k": "Vertragserrichtung",
+      "n": "1.5% + USt",
+      "v": 7164,
+    },
+    {
+      "k": "Maklerprovision",
+      "n": "0.0% + USt",
+      "v": 0,
+    },
+    {
+      "k": "Pfandrechtseintragung",
+      "n": "1.2% of loan",
+      "v": 3343.2000000000003,
+    },
+    {
+      "k": "Bearbeitungsgebühr Bank",
+      "n": "1.0% of loan",
+      "v": 2786,
+    },
+  ],
+  "nkPct": 7.9399999999999995,
+  "nkTotal": 31601.2,
+  "noi": 879.5,
+  "pay": 1298.1571798708553,
+  "price": 398000,
+  "principal": 415.92384653752197,
+  "rent": 1020,
+  "ruecklage": 34,
+  "ruecklageDerived": false,
+  "tax": -168.308,
+  "vac": 40.8,
+}
+`;
+
+exports[`golden: mock domain math per case > donaustadt: chart() sweeping price 1`] = `
+{
+  "axisY": 282,
+  "bandLabel": "break-even at market rent",
+  "bandW": 116.46192683706069,
+  "bandX": 64.07075884669938,
+  "belowH": 218.69506451194522,
+  "crossFlip": false,
+  "crossLabel": "break-even € 269 645",
+  "crossX": 141.08590401314274,
+  "hasBand": true,
+  "hasCross": true,
+  "markFlip": false,
+  "markLabel": "−€ 419 / month",
+  "markX": 444.7203656642181,
+  "markY": 159.9627649610202,
+  "path": "M62.0 38.1 L73.4 41.8 L84.8 45.4 L96.2 49.0 L107.6 52.6 L119.0 56.3 L130.4 59.9 L141.8 63.5 L153.2 67.2 L164.6 70.8 L176.0 74.4 L187.4 78.0 L198.8 81.7 L210.2 85.3 L221.6 88.9 L233.0 92.6 L244.4 96.2 L255.8 99.8 L267.2 103.5 L278.6 107.1 L290.0 110.7 L301.4 114.3 L312.8 118.0 L324.2 121.6 L335.6 125.2 L347.0 128.9 L358.4 132.5 L369.8 136.1 L381.2 139.7 L392.6 143.4 L404.0 147.0 L415.4 150.6 L426.8 154.3 L438.2 157.9 L449.6 161.5 L461.0 165.1 L472.4 168.8 L483.8 172.4 L495.2 176.0 L506.6 179.7 L518.0 183.3 L529.4 186.9 L540.8 190.5 L552.2 194.2 L563.6 197.8 L575.0 201.4 L586.4 205.1 L597.8 208.7 L609.2 212.3 L620.6 216.0 L632.0 219.6 L643.4 223.2 L654.8 226.8 L666.2 230.5 L677.6 234.1 L689.0 237.7 L700.4 241.4 L711.8 245.0 L723.2 248.6 L734.6 252.2 L746.0 255.9",
+  "plotH": 270,
+  "plotR": 746,
+  "plotW": 684,
+  "plotX": 62,
+  "plotY": 12,
+  "xTicks": [
+    {
+      "cfLabel": "+€ 109",
+      "label": "€ 236 213",
+      "pos": 62,
+    },
+    {
+      "cfLabel": "−€ 127",
+      "label": "€ 308 499",
+      "pos": 233,
+    },
+    {
+      "cfLabel": "−€ 363",
+      "label": "€ 380 786",
+      "pos": 404,
+    },
+    {
+      "cfLabel": "−€ 598",
+      "label": "€ 453 073",
+      "pos": 575,
+    },
+    {
+      "cfLabel": "−€ 834",
+      "label": "€ 525 360",
+      "pos": 746,
+    },
+  ],
+  "yTicks": [
+    {
+      "label": "−€ 750",
+      "pos": 236.46181799293947,
+    },
+    {
+      "label": "−€ 500",
+      "pos": 178.7428571579779,
+    },
+    {
+      "label": "−€ 250",
+      "pos": 121.02389632301634,
+    },
+  ],
+  "zeroY": 63.30493548805478,
+}
+`;
+
+exports[`golden: mock domain math per case > donaustadt: chart() sweeping rent 1`] = `
+{
+  "axisY": 282,
+  "bandLabel": "market rent 14.6–17.4 €/m²",
+  "bandW": 115.52139136894289,
+  "bandX": 291.0464453294361,
+  "belowH": 219.23874004090572,
+  "crossFlip": true,
+  "crossLabel": "break-even rent € 1 473",
+  "crossX": 668.6219620484984,
+  "hasBand": true,
+  "hasCross": true,
+  "markFlip": false,
+  "markLabel": "−€ 419 / month",
+  "markX": 367.43962349276933,
+  "markY": 158.63848997471263,
+  "path": "M62.0 255.9 L73.4 252.2 L84.8 248.6 L96.2 245.0 L107.6 241.4 L119.0 237.7 L130.4 234.1 L141.8 230.5 L153.2 226.8 L164.6 223.2 L176.0 219.6 L187.4 216.0 L198.8 212.3 L210.2 208.7 L221.6 205.1 L233.0 201.4 L244.4 197.8 L255.8 194.2 L267.2 190.5 L278.6 186.9 L290.0 183.3 L301.4 179.7 L312.8 176.0 L324.2 172.4 L335.6 168.8 L347.0 165.1 L358.4 161.5 L369.8 157.9 L381.2 154.3 L392.6 150.6 L404.0 147.0 L415.4 143.4 L426.8 139.7 L438.2 136.1 L449.6 132.5 L461.0 128.9 L472.4 125.2 L483.8 121.6 L495.2 118.0 L506.6 114.3 L518.0 110.7 L529.4 107.1 L540.8 103.5 L552.2 99.8 L563.6 96.2 L575.0 92.6 L586.4 88.9 L597.8 85.3 L609.2 81.7 L620.6 78.0 L632.0 74.4 L643.4 70.8 L654.8 67.2 L666.2 63.5 L677.6 59.9 L689.0 56.3 L700.4 52.6 L711.8 49.0 L723.2 45.4 L734.6 41.8 L746.0 38.1",
+  "plotH": 270,
+  "plotR": 746,
+  "plotW": 684,
+  "plotX": 62,
+  "plotY": 12,
+  "xTicks": [
+    {
+      "cfLabel": "−€ 843",
+      "label": "€ 561",
+      "pos": 62,
+    },
+    {
+      "cfLabel": "−€ 606",
+      "label": "€ 818",
+      "pos": 233,
+    },
+    {
+      "cfLabel": "−€ 368",
+      "label": "€ 1 075",
+      "pos": 404,
+    },
+    {
+      "cfLabel": "−€ 130",
+      "label": "€ 1 332",
+      "pos": 574.9999999999999,
+    },
+    {
+      "cfLabel": "+€ 108",
+      "label": "€ 1 589",
+      "pos": 746,
+    },
+  ],
+  "yTicks": [
+    {
+      "label": "−€ 750",
+      "pos": 234.51974391461954,
+    },
+    {
+      "label": "−€ 500",
+      "pos": 177.26691592944445,
+    },
+    {
+      "label": "−€ 250",
+      "pos": 120.01408794426936,
+    },
+  ],
+  "zeroY": 62.761259959094275,
+}
+`;
+
+exports[`golden: mock domain math per case > donaustadt: hold() 1`] = `
+{
+  "bal": 202864.99363626796,
+  "cum": -60286.63390140301,
+  "netOut": 261313.05808988452,
+  "princ": 75735.00636373198,
+  "recover": 3,
+  "sell": 17334.450064462126,
+  "total": 33.1290242650267,
+  "value": 481512.5017906146,
+}
+`;
+
+exports[`golden: mock domain math per case > donaustadt: rules() 1`] = `
+[
+  {
+    "docs": [],
+    "sev": "positive",
+    "title": "Betriebskosten at 2.39 €/m²",
+    "why": "At or below the Vienna band for this building age, so the recoverable side of the Vorschreibung is not carrying a hidden Sonderumlage.",
+  },
+  {
+    "docs": [],
+    "sev": "positive",
+    "title": "Fernwärme",
+    "why": "No boiler liability, no 2040 conversion, and the Betriebskosten line is stable.",
+  },
+  {
+    "docs": [],
+    "sev": "positive",
+    "title": "Lift, third floor",
+    "why": "Rentable to older tenants, which lengthens tenancies.",
+  },
+  {
+    "docs": [],
+    "sev": "positive",
+    "title": "Baujahr 2019 — outside the Richtwert regime",
+    "why": "Freier Mietzins applies, so the assumed Nettomiete is legally reachable.",
+  },
+  {
+    "docs": [],
+    "sev": "positive",
+    "title": "Keller and Balkon",
+    "why": "Both present. Roughly 4–6% on achievable rent in this district, and they shorten vacancy.",
+  },
+]
+`;
+
+exports[`golden: mock domain math per case > favoriten: calc() 1`] = `
+{
+  "area": 41,
+  "bePrice": 108846.46385329963,
+  "beRent": 937.6138849096941,
+  "cf": -341.7405658432731,
+  "cfTax": -223.5088158432731,
+  "depr": 198.5,
+  "equity": 83886.1,
+  "grossYield": 3.3853904282115868,
+  "hasArea": true,
+  "interest": 497.9041666666666,
+  "loan": 138950,
+  "mgmt": 19.6,
+  "netYield": 2.234287891414362,
+  "nk": [
+    {
+      "k": "Grunderwerbsteuer",
+      "n": "3.5%",
+      "v": 6947.500000000001,
+    },
+    {
+      "k": "Grundbucheintragung",
+      "n": "1.1%",
+      "v": 2183.5,
+    },
+    {
+      "k": "Vertragserrichtung",
+      "n": "1.5% + USt",
+      "v": 3573,
+    },
+    {
+      "k": "Maklerprovision",
+      "n": "3.6% + USt",
+      "v": 8575.199999999999,
+    },
+    {
+      "k": "Pfandrechtseintragung",
+      "n": "1.2% of loan",
+      "v": 1667.4,
+    },
+    {
+      "k": "Bearbeitungsgebühr Bank",
+      "n": "1.0% of loan",
+      "v": 1389.5,
+    },
+  ],
+  "nkPct": 12.259999999999998,
+  "nkTotal": 24336.1,
+  "noi": 414.9,
+  "pay": 756.6405658432731,
+  "price": 198500,
+  "principal": 258.7363991766065,
+  "rent": 560,
+  "ruecklage": 36.9,
+  "ruecklageDerived": true,
+  "tax": -118.23174999999998,
+  "vac": 33.6,
+}
+`;
+
+exports[`golden: mock domain math per case > favoriten: chart() sweeping price 1`] = `
+{
+  "axisY": 282,
+  "bandLabel": "break-even at market rent",
+  "bandW": 113.68369320444623,
+  "bandX": 150.37460675207075,
+  "belowH": 222.49515555987225,
+  "crossFlip": false,
+  "crossLabel": "break-even € 108 846",
+  "crossX": 129.14855133458798,
+  "hasBand": true,
+  "hasCross": true,
+  "markFlip": false,
+  "markLabel": "−€ 342 / month",
+  "markX": 490.1959949158552,
+  "markY": 174.43930228645644,
+  "path": "M62.0 38.1 L73.4 41.8 L84.8 45.4 L96.2 49.0 L107.6 52.6 L119.0 56.3 L130.4 59.9 L141.8 63.5 L153.2 67.2 L164.6 70.8 L176.0 74.4 L187.4 78.0 L198.8 81.7 L210.2 85.3 L221.6 88.9 L233.0 92.6 L244.4 96.2 L255.8 99.8 L267.2 103.5 L278.6 107.1 L290.0 110.7 L301.4 114.3 L312.8 118.0 L324.2 121.6 L335.6 125.2 L347.0 128.9 L358.4 132.5 L369.8 136.1 L381.2 139.7 L392.6 143.4 L404.0 147.0 L415.4 150.6 L426.8 154.3 L438.2 157.9 L449.6 161.5 L461.0 165.1 L472.4 168.8 L483.8 172.4 L495.2 176.0 L506.6 179.7 L518.0 183.3 L529.4 186.9 L540.8 190.5 L552.2 194.2 L563.6 197.8 L575.0 201.4 L586.4 205.1 L597.8 208.7 L609.2 212.3 L620.6 216.0 L632.0 219.6 L643.4 223.2 L654.8 226.8 L666.2 230.5 L677.6 234.1 L689.0 237.7 L700.4 241.4 L711.8 245.0 L723.2 248.6 L734.6 252.2 L746.0 255.9",
+  "plotH": 270,
+  "plotR": 746,
+  "plotW": 684,
+  "plotX": 62,
+  "plotY": 12,
+  "xTicks": [
+    {
+      "cfLabel": "+€ 64",
+      "label": "€ 92 172",
+      "pos": 62,
+    },
+    {
+      "cfLabel": "−€ 98",
+      "label": "€ 134 634",
+      "pos": 232.99999999999994,
+    },
+    {
+      "cfLabel": "−€ 260",
+      "label": "€ 177 096",
+      "pos": 403.99999999999994,
+    },
+    {
+      "cfLabel": "−€ 422",
+      "label": "€ 219 558",
+      "pos": 574.9999999999999,
+    },
+    {
+      "cfLabel": "−€ 584",
+      "label": "€ 262 020",
+      "pos": 746,
+    },
+  ],
+  "yTicks": [
+    {
+      "label": "−€ 600",
+      "pos": 261.2973197865387,
+    },
+    {
+      "label": "−€ 400",
+      "pos": 194.03316133773507,
+    },
+    {
+      "label": "−€ 200",
+      "pos": 126.7690028889314,
+    },
+  ],
+  "zeroY": 59.504844440127755,
+}
+`;
+
+exports[`golden: mock domain math per case > favoriten: chart() sweeping rent 1`] = `
+{
+  "axisY": 282,
+  "bandLabel": "market rent 14.2–17.1 €/m²",
+  "bandW": 117.27903148252034,
+  "bandX": 332.46182029021907,
+  "belowH": 223.82544566212107,
+  "crossFlip": true,
+  "crossLabel": "break-even rent € 938",
+  "crossX": 683.0303333066098,
+  "hasBand": true,
+  "hasCross": true,
+  "markFlip": false,
+  "markLabel": "−€ 342 / month",
+  "markX": 310.5644737896981,
+  "markY": 176.743906900563,
+  "path": "M62.0 255.9 L73.4 252.2 L84.8 248.6 L96.2 245.0 L107.6 241.4 L119.0 237.7 L130.4 234.1 L141.8 230.5 L153.2 226.8 L164.6 223.2 L176.0 219.6 L187.4 216.0 L198.8 212.3 L210.2 208.7 L221.6 205.1 L233.0 201.4 L244.4 197.8 L255.8 194.2 L267.2 190.5 L278.6 186.9 L290.0 183.3 L301.4 179.7 L312.8 176.0 L324.2 172.4 L335.6 168.8 L347.0 165.1 L358.4 161.5 L369.8 157.9 L381.2 154.3 L392.6 150.6 L404.0 147.0 L415.4 143.4 L426.8 139.7 L438.2 136.1 L449.6 132.5 L461.0 128.9 L472.4 125.2 L483.8 121.6 L495.2 118.0 L506.6 114.3 L518.0 110.7 L529.4 107.1 L540.8 103.5 L552.2 99.8 L563.6 96.2 L575.0 92.6 L586.4 88.9 L597.8 85.3 L609.2 81.7 L620.6 78.0 L632.0 74.4 L643.4 70.8 L654.8 67.2 L666.2 63.5 L677.6 59.9 L689.0 56.3 L700.4 52.6 L711.8 49.0 L723.2 45.4 L734.6 41.8 L746.0 38.1",
+  "plotH": 270,
+  "plotR": 746,
+  "plotW": 684,
+  "plotX": 62,
+  "plotY": 12,
+  "xTicks": [
+    {
+      "cfLabel": "−€ 570",
+      "label": "€ 308",
+      "pos": 62,
+    },
+    {
+      "cfLabel": "−€ 413",
+      "label": "€ 481",
+      "pos": 233,
+    },
+    {
+      "cfLabel": "−€ 256",
+      "label": "€ 655",
+      "pos": 404,
+    },
+    {
+      "cfLabel": "−€ 99",
+      "label": "€ 828",
+      "pos": 574.9999999999999,
+    },
+    {
+      "cfLabel": "+€ 58",
+      "label": "€ 1 001",
+      "pos": 746,
+    },
+  ],
+  "yTicks": [
+    {
+      "label": "−€ 600",
+      "pos": 266.3488790981328,
+    },
+    {
+      "label": "−€ 400",
+      "pos": 196.9574375113815,
+    },
+    {
+      "label": "−€ 200",
+      "pos": 127.56599592463024,
+    },
+  ],
+  "zeroY": 58.17455433787893,
+}
+`;
+
+exports[`golden: mock domain math per case > favoriten: hold() 1`] = `
+{
+  "bal": 90300.2002056119,
+  "cum": -49210.64148143144,
+  "netOut": 130502.15171022266,
+  "princ": 48649.79979438807,
+  "recover": 5,
+  "sell": 8245.73098440876,
+  "total": -3.0929912955886407,
+  "value": 229048.08290024332,
+}
+`;
+
+exports[`golden: mock domain math per case > favoriten: rules() 1`] = `
+[
+  {
+    "docs": [
+      "Bauakt (MA 37)",
+      "Energieausweis",
+      "Grundbuchauszug",
+    ],
+    "sev": "blocker",
+    "title": "Baujahr not stated",
+    "why": "Baujahr decides whether the Mietrechtsgesetz Richtwert applies and whether Altbau Erhaltungspflicht sits with the owner. Every rent figure below is provisional until it is known.",
+  },
+  {
+    "docs": [
+      "Rücklagenstand",
+      "Wirtschaftsplan",
+      "Eigentümerversammlungs-Protokolle (3 Jahre)",
+    ],
+    "sev": "blocker",
+    "title": "Instandhaltungsrücklage not separately stated",
+    "why": "The listing folds the Rücklage into the Betriebskosten figure, so the split is unknown. Rücklage is modelled at 0.90 €/m² and is not a measured value.",
+  },
+  {
+    "docs": [
+      "Mietvertrag",
+      "Mietzinsvorschreibung",
+      "Hauptmietzinsabrechnung",
+    ],
+    "sev": "blocker",
+    "title": "Sitting tenant well below the assumed Nettomiete",
+    "why": "Current Nettomiete is € 430 against € 560 assumed — 23% below. If the lease is unbefristet the assumed rent is unreachable for years, and the whole cash flow above is fiction.",
+  },
+  {
+    "docs": [
+      "Lageplan",
+      "Grundriss",
+    ],
+    "sev": "warning",
+    "title": "Erdgeschoss",
+    "why": "Erdgeschoss lets slower and rents 5–10% under comparable upper floors in Vienna; also the higher burglary and noise exposure that tenants price in.",
+  },
+  {
+    "docs": [
+      "Hausverwaltung enquiry",
+    ],
+    "sev": "warning",
+    "title": "Lift not stated",
+    "why": "Absence is not stated either way. In a walk-up above the second floor this moves both the achievable rent and the tenant pool.",
+  },
+  {
+    "docs": [
+      "Energieausweis",
+      "Sanierungskonzept",
+    ],
+    "sev": "warning",
+    "title": "No Energieausweis",
+    "why": "Selling without a valid Energieausweis is a breach of the EAVG; more usefully, an unknown HWB hides the thermal retrofit that a Gas building faces before 2040.",
+  },
+  {
+    "docs": [
+      "Wirtschaftsplan",
+      "Fernwärme-Anschlussauskunft",
+    ],
+    "sev": "warning",
+    "title": "Gasetagenheizung",
+    "why": "Vienna intends to be gas-free by 2040. A per-flat gas boiler means a future Umstellung at owner cost and a weaker position with tenants now.",
+  },
+  {
+    "docs": [
+      "Maklervertrag",
+    ],
+    "sev": "note",
+    "title": "Doppelmakler disclosed",
+    "why": "The agent is paid by both sides. Nothing unlawful, but no part of the agent’s advice is on your side of the table.",
+  },
+  {
+    "docs": [],
+    "sev": "note",
+    "title": "Wirtschaftliches Naheverhältnis not disclosed",
+    "why": "A private seller with an agent and no disclosure. Worth one question before the Anbot.",
+  },
+  {
+    "docs": [],
+    "sev": "note",
+    "title": "Nebenkosten at 12.3% of the purchase price",
+    "why": "Above the 10–13% band’s midpoint, driven by the 3.6% Provision. It is recovered only by appreciation.",
+  },
+  {
+    "docs": [],
+    "sev": "positive",
+    "title": "Betriebskosten at 4.10 €/m²",
+    "why": "At or below the Vienna band for this building age, so the recoverable side of the Vorschreibung is not carrying a hidden Sonderumlage.",
+  },
+  {
+    "docs": [],
+    "sev": "positive",
+    "title": "2 Zimmer on 41 m²",
+    "why": "The most liquid rental format in this district — shortest expected vacancy of any layout here.",
+  },
+]
+`;
+
+exports[`golden: mock domain math per case > margareten: calc() 1`] = `
+{
+  "area": 68,
+  "bePrice": 208532.6785653154,
+  "beRent": 1260.4975447057077,
+  "cf": -361.47266747042227,
+  "cfTax": -247.04891747042228,
+  "depr": 315,
+  "equity": 146254.5,
+  "grossYield": 3.3523809523809525,
+  "hasArea": true,
+  "interest": 665.4375,
+  "loan": 204750,
+  "mgmt": 0,
+  "netYield": 2.4204817886950165,
+  "nk": [
+    {
+      "k": "Grunderwerbsteuer",
+      "n": "3.5%",
+      "v": 11025.000000000002,
+    },
+    {
+      "k": "Grundbucheintragung",
+      "n": "1.1%",
+      "v": 3465,
+    },
+    {
+      "k": "Vertragserrichtung",
+      "n": "1.5% + USt",
+      "v": 5670,
+    },
+    {
+      "k": "Maklerprovision",
+      "n": "3.0% + USt",
+      "v": 11340,
+    },
+    {
+      "k": "Pfandrechtseintragung",
+      "n": "1.2% of loan",
+      "v": 2457,
+    },
+    {
+      "k": "Bearbeitungsgebühr Bank",
+      "n": "1.0% of loan",
+      "v": 2047.5,
+    },
+  ],
+  "nkPct": 11.43,
+  "nkTotal": 36004.5,
+  "noi": 708,
+  "pay": 1069.4726674704223,
+  "price": 315000,
+  "principal": 404.03516747042227,
+  "rent": 880,
+  "ruecklage": 58,
+  "ruecklageDerived": false,
+  "tax": -114.42375,
+  "vac": 44,
+}
+`;
+
+exports[`golden: mock domain math per case > margareten: chart() sweeping price 1`] = `
+{
+  "axisY": 282,
+  "bandLabel": "break-even at market rent",
+  "bandW": 150.34319172238565,
+  "bandX": 137.14203411395727,
+  "belowH": 219.22065481515483,
+  "crossFlip": false,
+  "crossLabel": "break-even € 208 533",
+  "crossX": 139.43484967399365,
+  "hasBand": true,
+  "hasCross": true,
+  "markFlip": false,
+  "markLabel": "−€ 361 / month",
+  "markX": 451.0100964800241,
+  "markY": 161.965013735152,
+  "path": "M62.0 38.1 L73.4 41.8 L84.8 45.4 L96.2 49.0 L107.6 52.6 L119.0 56.3 L130.4 59.9 L141.8 63.5 L153.2 67.2 L164.6 70.8 L176.0 74.4 L187.4 78.0 L198.8 81.7 L210.2 85.3 L221.6 88.9 L233.0 92.6 L244.4 96.2 L255.8 99.8 L267.2 103.5 L278.6 107.1 L290.0 110.7 L301.4 114.3 L312.8 118.0 L324.2 121.6 L335.6 125.2 L347.0 128.9 L358.4 132.5 L369.8 136.1 L381.2 139.7 L392.6 143.4 L404.0 147.0 L415.4 150.6 L426.8 154.3 L438.2 157.9 L449.6 161.5 L461.0 165.1 L472.4 168.8 L483.8 172.4 L495.2 176.0 L506.6 179.7 L518.0 183.3 L529.4 186.9 L540.8 190.5 L552.2 194.2 L563.6 197.8 L575.0 201.4 L586.4 205.1 L597.8 208.7 L609.2 212.3 L620.6 216.0 L632.0 219.6 L643.4 223.2 L654.8 226.8 L666.2 230.5 L677.6 234.1 L689.0 237.7 L700.4 241.4 L711.8 245.0 L723.2 248.6 L734.6 252.2 L746.0 255.9",
+  "plotH": 270,
+  "plotR": 746,
+  "plotW": 684,
+  "plotX": 62,
+  "plotY": 12,
+  "xTicks": [
+    {
+      "cfLabel": "+€ 90",
+      "label": "€ 182 073",
+      "pos": 62,
+    },
+    {
+      "cfLabel": "−€ 109",
+      "label": "€ 240 505",
+      "pos": 232.99999999999997,
+    },
+    {
+      "cfLabel": "−€ 307",
+      "label": "€ 298 936",
+      "pos": 404.00000000000006,
+    },
+    {
+      "cfLabel": "−€ 505",
+      "label": "€ 357 368",
+      "pos": 575,
+    },
+    {
+      "cfLabel": "−€ 704",
+      "label": "€ 415 800",
+      "pos": 746,
+    },
+  ],
+  "yTicks": [
+    {
+      "label": "−€ 600",
+      "pos": 227.41530935509232,
+    },
+    {
+      "label": "−€ 400",
+      "pos": 172.53665463167658,
+    },
+    {
+      "label": "−€ 200",
+      "pos": 117.65799990826088,
+    },
+  ],
+  "zeroY": 62.77934518484517,
+}
+`;
+
+exports[`golden: mock domain math per case > margareten: chart() sweeping rent 1`] = `
+{
+  "axisY": 282,
+  "bandLabel": "market rent 12.9–15.6 €/m²",
+  "bandW": 143.2252362629788,
+  "bandX": 368.73291339108545,
+  "belowH": 218.95829223762226,
+  "crossFlip": true,
+  "crossLabel": "break-even rent € 1 260",
+  "crossX": 667.7409820157842,
+  "hasBand": true,
+  "hasCross": true,
+  "markFlip": false,
+  "markLabel": "−€ 361 / month",
+  "markX": 370.9171762534838,
+  "markY": 157.5314591722781,
+  "path": "M62.0 255.9 L73.4 252.2 L84.8 248.6 L96.2 245.0 L107.6 241.4 L119.0 237.7 L130.4 234.1 L141.8 230.5 L153.2 226.8 L164.6 223.2 L176.0 219.6 L187.4 216.0 L198.8 212.3 L210.2 208.7 L221.6 205.1 L233.0 201.4 L244.4 197.8 L255.8 194.2 L267.2 190.5 L278.6 186.9 L290.0 183.3 L301.4 179.7 L312.8 176.0 L324.2 172.4 L335.6 168.8 L347.0 165.1 L358.4 161.5 L369.8 157.9 L381.2 154.3 L392.6 150.6 L404.0 147.0 L415.4 143.4 L426.8 139.7 L438.2 136.1 L449.6 132.5 L461.0 128.9 L472.4 125.2 L483.8 121.6 L495.2 118.0 L506.6 114.3 L518.0 110.7 L529.4 107.1 L540.8 103.5 L552.2 99.8 L563.6 96.2 L575.0 92.6 L586.4 88.9 L597.8 85.3 L609.2 81.7 L620.6 78.0 L632.0 74.4 L643.4 70.8 L654.8 67.2 L666.2 63.5 L677.6 59.9 L689.0 56.3 L700.4 52.6 L711.8 49.0 L723.2 45.4 L734.6 41.8 L746.0 38.1",
+  "plotH": 270,
+  "plotR": 746,
+  "plotW": 684,
+  "plotX": 62,
+  "plotY": 12,
+  "xTicks": [
+    {
+      "cfLabel": "−€ 738",
+      "label": "€ 484",
+      "pos": 62,
+    },
+    {
+      "cfLabel": "−€ 529",
+      "label": "€ 703",
+      "pos": 233,
+    },
+    {
+      "cfLabel": "−€ 321",
+      "label": "€ 922",
+      "pos": 404.00000000000006,
+    },
+    {
+      "cfLabel": "−€ 113",
+      "label": "€ 1 142",
+      "pos": 575.0000000000001,
+    },
+    {
+      "cfLabel": "+€ 95",
+      "label": "€ 1 361",
+      "pos": 746,
+    },
+  ],
+  "yTicks": [
+    {
+      "label": "−€ 750",
+      "pos": 259.0933596157617,
+    },
+    {
+      "label": "−€ 500",
+      "pos": 193.74280899796705,
+    },
+    {
+      "label": "−€ 250",
+      "pos": 128.3922583801724,
+    },
+  ],
+  "zeroY": 63.04170776237774,
+}
+`;
+
+exports[`golden: mock domain math per case > margareten: hold() 1`] = `
+{
+  "bal": 130707.61882952272,
+  "cum": -52052.06411574073,
+  "netOut": 254406.6845073398,
+  "princ": 74042.38117047731,
+  "recover": 4,
+  "sell": 14381.861950339264,
+  "total": 38.3578764356646,
+  "value": 399496.1652872018,
+}
+`;
+
+exports[`golden: mock domain math per case > margareten: rules() 1`] = `
+[
+  {
+    "docs": [
+      "Wirtschaftsplan",
+      "Fernwärme-Anschlussauskunft",
+    ],
+    "sev": "warning",
+    "title": "Gasetagenheizung",
+    "why": "Vienna intends to be gas-free by 2040. A per-flat gas boiler means a future Umstellung at owner cost and a weaker position with tenants now.",
+  },
+  {
+    "docs": [],
+    "sev": "positive",
+    "title": "Betriebskosten at 2.78 €/m²",
+    "why": "At or below the Vienna band for this building age, so the recoverable side of the Vorschreibung is not carrying a hidden Sonderumlage.",
+  },
+]
+`;
+
+exports[`golden: mock domain math per case > meidling: calc() 1`] = `
+{
+  "area": 54,
+  "bePrice": 199460.917972361,
+  "beRent": 1040.9330276109245,
+  "cf": -236.09570650648743,
+  "cfTax": -168.8694565064875,
+  "depr": 269,
+  "equity": 124896.70000000001,
+  "grossYield": 3.5464684014869885,
+  "hasArea": true,
+  "interest": 568.2624999999999,
+  "loan": 174850,
+  "mgmt": 0,
+  "netYield": 2.7110890628654127,
+  "nk": [
+    {
+      "k": "Grunderwerbsteuer",
+      "n": "3.5%",
+      "v": 9415,
+    },
+    {
+      "k": "Grundbucheintragung",
+      "n": "1.1%",
+      "v": 2959,
+    },
+    {
+      "k": "Vertragserrichtung",
+      "n": "1.5% + USt",
+      "v": 4842,
+    },
+    {
+      "k": "Maklerprovision",
+      "n": "3.0% + USt",
+      "v": 9684,
+    },
+    {
+      "k": "Pfandrechtseintragung",
+      "n": "1.2% of loan",
+      "v": 2098.2,
+    },
+    {
+      "k": "Bearbeitungsgebühr Bank",
+      "n": "1.0% of loan",
+      "v": 1748.5,
+    },
+  ],
+  "nkPct": 11.43,
+  "nkTotal": 30746.7,
+  "noi": 677.2,
+  "pay": 913.2957065064875,
+  "price": 269000,
+  "principal": 345.03320650648755,
+  "rent": 795,
+  "ruecklage": 41,
+  "ruecklageDerived": false,
+  "tax": -67.22624999999995,
+  "vac": 31.8,
+}
+`;
+
+exports[`golden: mock domain math per case > meidling: chart() sweeping price 1`] = `
+{
+  "axisY": 282,
+  "bandLabel": "break-even at market rent",
+  "bandW": 144.20654988177944,
+  "bandX": 129.56329142750178,
+  "belowH": 206.0801746846253,
+  "crossFlip": false,
+  "crossLabel": "break-even € 199 461",
+  "crossX": 180.71347792403037,
+  "hasBand": true,
+  "hasCross": true,
+  "markFlip": false,
+  "markLabel": "−€ 236 / month",
+  "markX": 433.3142857142857,
+  "markY": 156.33179723502303,
+  "path": "M62.0 38.1 L73.4 41.8 L84.8 45.4 L96.2 49.0 L107.6 52.6 L119.0 56.3 L130.4 59.9 L141.8 63.5 L153.2 67.2 L164.6 70.8 L176.0 74.4 L187.4 78.0 L198.8 81.7 L210.2 85.3 L221.6 88.9 L233.0 92.6 L244.4 96.2 L255.8 99.8 L267.2 103.5 L278.6 107.1 L290.0 110.7 L301.4 114.3 L312.8 118.0 L324.2 121.6 L335.6 125.2 L347.0 128.9 L358.4 132.5 L369.8 136.1 L381.2 139.7 L392.6 143.4 L404.0 147.0 L415.4 150.6 L426.8 154.3 L438.2 157.9 L449.6 161.5 L461.0 165.1 L472.4 168.8 L483.8 172.4 L495.2 176.0 L506.6 179.7 L518.0 183.3 L529.4 186.9 L540.8 190.5 L552.2 194.2 L563.6 197.8 L575.0 201.4 L586.4 205.1 L597.8 208.7 L609.2 212.3 L620.6 216.0 L632.0 219.6 L643.4 223.2 L654.8 226.8 L666.2 230.5 L677.6 234.1 L689.0 237.7 L700.4 241.4 L711.8 245.0 L723.2 248.6 L734.6 252.2 L746.0 255.9",
+  "plotH": 270,
+  "plotR": 746,
+  "plotW": 684,
+  "plotX": 62,
+  "plotY": 12,
+  "xTicks": [
+    {
+      "cfLabel": "+€ 111",
+      "label": "€ 166 780",
+      "pos": 62,
+    },
+    {
+      "cfLabel": "−€ 49",
+      "label": "€ 213 855",
+      "pos": 233,
+    },
+    {
+      "cfLabel": "−€ 209",
+      "label": "€ 260 930",
+      "pos": 404,
+    },
+    {
+      "cfLabel": "−€ 369",
+      "label": "€ 308 005",
+      "pos": 575,
+    },
+    {
+      "cfLabel": "−€ 528",
+      "label": "€ 355 080",
+      "pos": 746,
+    },
+  ],
+  "yTicks": [
+    {
+      "label": "−€ 600",
+      "pos": 280.27416900803837,
+    },
+    {
+      "label": "−€ 400",
+      "pos": 212.15605444381714,
+    },
+    {
+      "label": "−€ 200",
+      "pos": 144.03793987959594,
+    },
+  ],
+  "zeroY": 75.91982531537471,
+}
+`;
+
+exports[`golden: mock domain math per case > meidling: chart() sweeping rent 1`] = `
+{
+  "axisY": 282,
+  "bandLabel": "market rent 13.8–16.4 €/m²",
+  "bandW": 127.15471698113197,
+  "bandX": 340.89811320754717,
+  "belowH": 200.17353520512287,
+  "crossFlip": false,
+  "crossLabel": "break-even rent € 1 041",
+  "crossX": 608.731798591026,
+  "hasBand": true,
+  "hasCross": true,
+  "markFlip": false,
+  "markLabel": "−€ 236 / month",
+  "markX": 385.99999999999994,
+  "markY": 152.73005093378606,
+  "path": "M62.0 255.9 L73.4 252.2 L84.8 248.6 L96.2 245.0 L107.6 241.4 L119.0 237.7 L130.4 234.1 L141.8 230.5 L153.2 226.8 L164.6 223.2 L176.0 219.6 L187.4 216.0 L198.8 212.3 L210.2 208.7 L221.6 205.1 L233.0 201.4 L244.4 197.8 L255.8 194.2 L267.2 190.5 L278.6 186.9 L290.0 183.3 L301.4 179.7 L312.8 176.0 L324.2 172.4 L335.6 168.8 L347.0 165.1 L358.4 161.5 L369.8 157.9 L381.2 154.3 L392.6 150.6 L404.0 147.0 L415.4 143.4 L426.8 139.7 L438.2 136.1 L449.6 132.5 L461.0 128.9 L472.4 125.2 L483.8 121.6 L495.2 118.0 L506.6 114.3 L518.0 110.7 L529.4 107.1 L540.8 103.5 L552.2 99.8 L563.6 96.2 L575.0 92.6 L586.4 88.9 L597.8 85.3 L609.2 81.7 L620.6 78.0 L632.0 74.4 L643.4 70.8 L654.8 67.2 L666.2 63.5 L677.6 59.9 L689.0 56.3 L700.4 52.6 L711.8 49.0 L723.2 45.4 L734.6 41.8 L746.0 38.1",
+  "plotH": 270,
+  "plotR": 746,
+  "plotW": 684,
+  "plotX": 62,
+  "plotY": 12,
+  "xTicks": [
+    {
+      "cfLabel": "−€ 580",
+      "label": "€ 437",
+      "pos": 62,
+    },
+    {
+      "cfLabel": "−€ 398",
+      "label": "€ 626",
+      "pos": 232.99999999999994,
+    },
+    {
+      "cfLabel": "−€ 217",
+      "label": "€ 815",
+      "pos": 403.99999999999994,
+    },
+    {
+      "cfLabel": "−€ 36",
+      "label": "€ 1 004",
+      "pos": 575,
+    },
+    {
+      "cfLabel": "+€ 146",
+      "label": "€ 1 193",
+      "pos": 746,
+    },
+  ],
+  "yTicks": [
+    {
+      "label": "−€ 600",
+      "pos": 262.0167457315463,
+    },
+    {
+      "label": "−€ 400",
+      "pos": 201.95331875265657,
+    },
+    {
+      "label": "−€ 200",
+      "pos": 141.88989177376683,
+    },
+    {
+      "label": "+€ 200",
+      "pos": 21.76303781598739,
+    },
+  ],
+  "zeroY": 81.82646479487713,
+}
+`;
+
+exports[`golden: mock domain math per case > meidling: hold() 1`] = `
+{
+  "bal": 111620.15703219557,
+  "cum": -33997.78173693412,
+  "netOut": 209599.89633384414,
+  "princ": 63229.84296780447,
+  "recover": 4,
+  "sell": 11995.769627777414,
+  "total": 40.59788176702027,
+  "value": 333215.8229938171,
+}
+`;
+
+exports[`golden: mock domain math per case > meidling: rules() 1`] = `
+[
+  {
+    "docs": [],
+    "sev": "positive",
+    "title": "Betriebskosten at 2.44 €/m²",
+    "why": "At or below the Vienna band for this building age, so the recoverable side of the Vorschreibung is not carrying a hidden Sonderumlage.",
+  },
+  {
+    "docs": [],
+    "sev": "positive",
+    "title": "Fernwärme",
+    "why": "No boiler liability, no 2040 conversion, and the Betriebskosten line is stable.",
+  },
+  {
+    "docs": [],
+    "sev": "positive",
+    "title": "Lift, third floor",
+    "why": "Rentable to older tenants, which lengthens tenancies.",
+  },
+  {
+    "docs": [],
+    "sev": "positive",
+    "title": "Baujahr 1978 — outside the Richtwert regime",
+    "why": "Freier Mietzins applies, so the assumed Nettomiete is legally reachable.",
+  },
+  {
+    "docs": [],
+    "sev": "positive",
+    "title": "Keller and Balkon",
+    "why": "Both present. Roughly 4–6% on achievable rent in this district, and they shorten vacancy.",
+  },
+]
+`;
+
+exports[`golden: mock domain math per case > ottakring: calc() 1`] = `
+{
+  "area": 0,
+  "bePrice": 122434.97102374509,
+  "beRent": 812.8724907369232,
+  "cf": -177.44269147796933,
+  "cfTax": -127.60444147796932,
+  "depr": 165,
+  "equity": 54532.5,
+  "grossYield": 4.509090909090909,
+  "hasArea": false,
+  "interest": 464.0625,
+  "loan": 123750,
+  "mgmt": 0,
+  "netYield": 3.43544655252198,
+  "nk": [
+    {
+      "k": "Grunderwerbsteuer",
+      "n": "3.5%",
+      "v": 5775.000000000001,
+    },
+    {
+      "k": "Grundbucheintragung",
+      "n": "1.1%",
+      "v": 1815,
+    },
+    {
+      "k": "Vertragserrichtung",
+      "n": "1.5% + USt",
+      "v": 2970,
+    },
+    {
+      "k": "Maklerprovision",
+      "n": "0.0% + USt",
+      "v": 0,
+    },
+    {
+      "k": "Pfandrechtseintragung",
+      "n": "1.2% of loan",
+      "v": 1485,
+    },
+    {
+      "k": "Bearbeitungsgebühr Bank",
+      "n": "1.0% of loan",
+      "v": 1237.5,
+    },
+  ],
+  "nkPct": 8.05,
+  "nkTotal": 13282.5,
+  "noi": 510.4,
+  "pay": 687.8426914779693,
+  "price": 165000,
+  "principal": 223.7801914779693,
+  "rent": 620,
+  "ruecklage": 0,
+  "ruecklageDerived": true,
+  "tax": -49.83825000000001,
+  "vac": 49.6,
+}
+`;
+
+exports[`golden: mock domain math per case > ottakring: chart() sweeping price 1`] = `
+{
+  "axisY": 282,
+  "bandLabel": "break-even at market rent",
+  "bandW": -691.0640070230037,
+  "bandX": 62,
+  "belowH": 205.38855020152965,
+  "crossFlip": false,
+  "crossLabel": "break-even € 122 435",
+  "crossX": 181.24086736139952,
+  "hasBand": false,
+  "hasCross": true,
+  "markFlip": false,
+  "markLabel": "−€ 177 / month",
+  "markX": 433.3142857142857,
+  "markY": 156.2628753182011,
+  "path": "M62.0 38.9 L73.4 42.5 L84.8 46.1 L96.2 49.7 L107.6 53.3 L119.0 56.9 L130.4 60.5 L141.8 64.1 L153.2 67.8 L164.6 71.4 L176.0 75.0 L187.4 78.6 L198.8 82.2 L210.2 85.8 L221.6 89.4 L233.0 93.0 L244.4 96.6 L255.8 100.2 L267.2 103.8 L278.6 107.4 L290.0 111.0 L301.4 114.6 L312.8 118.2 L324.2 121.8 L335.6 125.4 L347.0 129.0 L358.4 132.6 L369.8 136.2 L381.2 139.8 L392.6 143.4 L404.0 147.0 L415.4 150.6 L426.8 154.2 L438.2 157.8 L449.6 161.4 L461.0 165.0 L472.4 168.6 L483.8 172.2 L495.2 175.8 L506.6 179.4 L518.0 183.0 L529.4 186.6 L540.8 190.2 L552.2 193.8 L563.6 197.4 L575.0 201.0 L586.4 204.6 L597.8 208.2 L609.2 211.8 L620.6 215.4 L632.0 219.0 L643.4 222.6 L654.8 226.2 L666.2 229.9 L677.6 233.5 L689.0 237.1 L700.4 240.7 L711.8 244.3 L723.2 247.9 L734.6 251.5 L746.0 255.1",
+  "plotH": 270,
+  "plotR": 746,
+  "plotW": 684,
+  "plotX": 62,
+  "plotY": 12,
+  "xTicks": [
+    {
+      "cfLabel": "+€ 84",
+      "label": "€ 102 300",
+      "pos": 62,
+    },
+    {
+      "cfLabel": "−€ 36",
+      "label": "€ 131 175",
+      "pos": 233,
+    },
+    {
+      "cfLabel": "−€ 157",
+      "label": "€ 160 050",
+      "pos": 404,
+    },
+    {
+      "cfLabel": "−€ 277",
+      "label": "€ 188 925",
+      "pos": 575,
+    },
+    {
+      "cfLabel": "−€ 398",
+      "label": "€ 217 800",
+      "pos": 746,
+    },
+  ],
+  "yTicks": [
+    {
+      "label": "−€ 400",
+      "pos": 256.165591716161,
+    },
+    {
+      "label": "−€ 200",
+      "pos": 166.3885207573157,
+    },
+  ],
+  "zeroY": 76.61144979847035,
+}
+`;
+
+exports[`golden: mock domain math per case > ottakring: chart() sweeping rent 1`] = `
+{
+  "axisY": 282,
+  "bandLabel": "market rent 13.0–15.8 €/m²",
+  "bandW": -396,
+  "bandX": 62,
+  "belowH": 200.57118749516573,
+  "crossFlip": false,
+  "crossLabel": "break-even rent € 813",
+  "crossX": 609.980956984814,
+  "hasBand": false,
+  "hasCross": true,
+  "markFlip": false,
+  "markLabel": "−€ 177 / month",
+  "markX": 386,
+  "markY": 152.7300509337861,
+  "path": "M62.0 255.9 L73.4 252.2 L84.8 248.6 L96.2 245.0 L107.6 241.4 L119.0 237.7 L130.4 234.1 L141.8 230.5 L153.2 226.8 L164.6 223.2 L176.0 219.6 L187.4 216.0 L198.8 212.3 L210.2 208.7 L221.6 205.1 L233.0 201.4 L244.4 197.8 L255.8 194.2 L267.2 190.5 L278.6 186.9 L290.0 183.3 L301.4 179.7 L312.8 176.0 L324.2 172.4 L335.6 168.8 L347.0 165.1 L358.4 161.5 L369.8 157.9 L381.2 154.3 L392.6 150.6 L404.0 147.0 L415.4 143.4 L426.8 139.7 L438.2 136.1 L449.6 132.5 L461.0 128.9 L472.4 125.2 L483.8 121.6 L495.2 118.0 L506.6 114.3 L518.0 110.7 L529.4 107.1 L540.8 103.5 L552.2 99.8 L563.6 96.2 L575.0 92.6 L586.4 88.9 L597.8 85.3 L609.2 81.7 L620.6 78.0 L632.0 74.4 L643.4 70.8 L654.8 67.2 L666.2 63.5 L677.6 59.9 L689.0 56.3 L700.4 52.6 L711.8 49.0 L723.2 45.4 L734.6 41.8 L746.0 38.1",
+  "plotH": 270,
+  "plotR": 746,
+  "plotW": 684,
+  "plotX": 62,
+  "plotY": 12,
+  "xTicks": [
+    {
+      "cfLabel": "−€ 434",
+      "label": "€ 341",
+      "pos": 62,
+    },
+    {
+      "cfLabel": "−€ 299",
+      "label": "€ 488",
+      "pos": 233,
+    },
+    {
+      "cfLabel": "−€ 163",
+      "label": "€ 636",
+      "pos": 404,
+    },
+    {
+      "cfLabel": "−€ 28",
+      "label": "€ 783",
+      "pos": 575,
+    },
+    {
+      "cfLabel": "+€ 108",
+      "label": "€ 930",
+      "pos": 746,
+    },
+  ],
+  "yTicks": [
+    {
+      "label": "−€ 400",
+      "pos": 242.15955398550966,
+    },
+    {
+      "label": "−€ 200",
+      "pos": 161.79418324517198,
+    },
+  ],
+  "zeroY": 81.42881250483427,
+}
+`;
+
+exports[`golden: mock domain math per case > ottakring: hold() 1`] = `
+{
+  "bal": 81125.86417215335,
+  "cum": -25551.747572827535,
+  "netOut": 98106.92512063778,
+  "princ": 42624.13582784668,
+  "recover": 3,
+  "sell": 6693.3406789839,
+  "total": 33.04942474269518,
+  "value": 185926.12997177502,
+}
+`;
+
+exports[`golden: mock domain math per case > ottakring: rules() 1`] = `
+[
+  {
+    "docs": [
+      "Nutzwertgutachten",
+      "Grundriss with Flächenberechnung",
+      "Kaufvertrag",
+    ],
+    "sev": "blocker",
+    "title": "Wohnfläche not stated",
+    "why": "Area is the denominator of every per-m² figure and the basis of the modelled Rücklage. Without it the €/m² rate, the market-rent band and the Rücklage all drop out, and no yield here is comparable to anything.",
+  },
+  {
+    "docs": [
+      "Bauakt (MA 37)",
+      "Energieausweis",
+      "Grundbuchauszug",
+    ],
+    "sev": "blocker",
+    "title": "Baujahr not stated",
+    "why": "Baujahr decides whether the Mietrechtsgesetz Richtwert applies and whether Altbau Erhaltungspflicht sits with the owner. Every rent figure below is provisional until it is known.",
+  },
+  {
+    "docs": [
+      "Rücklagenstand",
+      "Wirtschaftsplan",
+      "Eigentümerversammlungs-Protokolle (3 Jahre)",
+    ],
+    "sev": "blocker",
+    "title": "Instandhaltungsrücklage not separately stated",
+    "why": "No Rücklage figure at all. Modelled at 0.90 €/m².",
+  },
+  {
+    "docs": [
+      "Hausverwaltung enquiry",
+    ],
+    "sev": "warning",
+    "title": "Lift not stated",
+    "why": "Absence is not stated either way. In a walk-up above the second floor this moves both the achievable rent and the tenant pool.",
+  },
+  {
+    "docs": [
+      "Energieausweis",
+      "Sanierungskonzept",
+    ],
+    "sev": "warning",
+    "title": "No Energieausweis",
+    "why": "Selling without a valid Energieausweis is a breach of the EAVG; more usefully, an unknown HWB hides the thermal retrofit that a Gas building faces before 2040.",
+  },
+  {
+    "docs": [],
+    "sev": "note",
+    "title": "Wirtschaftliches Naheverhältnis not disclosed",
+    "why": "A private seller with an agent and no disclosure. Worth one question before the Anbot.",
+  },
+]
+`;

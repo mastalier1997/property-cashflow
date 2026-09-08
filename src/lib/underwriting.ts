@@ -1,50 +1,12 @@
 // Ported from the Underwriting.dc.html mockup (Claude Design canvas). Mock data only —
 // this is the UI prototype phase. Real extraction/typed domain engine is tracked in TODO.md.
 
-export type YesNo = 'yes' | 'no';
-
-export interface Facts {
-	preis: number;
-	flaeche: number | null;
-	zimmer: number | null;
-	stock: number | null;
-	baujahr: number | null;
-	ort: string | null;
-	lift: YesNo | null;
-	keller: YesNo | null;
-	balkon: YesNo | null;
-	parkplatz: YesNo | null;
-	moebliert: YesNo | null;
-	heizung: string | null;
-	hwb: number | null;
-	fgee: number | null;
-	bk: number | null;
-	ruecklage: number | null;
-	ruecklageInBk: boolean;
-	makler: number;
-	vertrag: number;
-	verkaeufer: 'private' | 'agency' | null;
-	doppelmakler: YesNo | null;
-	nahe: YesNo | null;
-	tenancy: boolean;
-	mieteNetto: number | null;
-	leaseEnd: string | null;
-	mieteMoebliert: YesNo | null;
-}
-
-export interface Assumptions {
-	miete: number;
-	ltv: number;
-	zins: number;
-	laufzeit: number;
-	leerstand: number;
-	instand: number;
-	verwaltung: number;
-	steuer: number;
-	wertsteig: number;
-	halten: number;
-	resident: boolean;
-}
+// Facts/Assumptions now come from the Zod schema (src/lib/domain/schema.ts) — the single
+// contract shared with LLM extraction (Phase 3) and persistence (Phase 2). Re-exported here
+// so existing `$lib/underwriting` imports (e.g. +page.svelte) don't need to change.
+export { FactsSchema, AssumptionsSchema } from './domain/schema';
+import type { Facts, Assumptions, YesNo } from './domain/schema';
+export type { Facts, Assumptions, YesNo };
 
 export interface Market {
 	lo: number;
