@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { numText, parseNum } from '$lib/num';
 	import {
 		allCases, listingText, KASE_ORDER, calc, hold, rules, chart,
 		eur, eurS, pc, plural, niceStep,
@@ -59,12 +60,6 @@
 	}
 	function setA(key: keyof Assumptions, v: unknown) {
 		(cur.a as any)[key] = v;
-	}
-	function parseNum(t: string): number | null {
-		const v = String(t).replace(/[ .\s]/g, '').replace(',', '.');
-		if (v === '') return null;
-		const n = parseFloat(v);
-		return isNaN(n) ? null : n;
 	}
 
 	function inputStyle(missing: boolean, w: number) {
@@ -155,15 +150,16 @@
 	// otherwise the box would stay visibly blank even though the underlying state is fine.
 	const NON_NULLABLE_FACT_KEYS = new Set<keyof Facts>(['preis', 'makler', 'vertrag']);
 	function onFieldChange(fd: FieldDef, target: HTMLInputElement) {
+		// only euro amounts are large enough for a dot to mean thousands
+		const parsed = parseNum(target.value, fd.unit?.startsWith('€'));
 		if (fd.scope === 'a') {
-			setA(fd.key as keyof Assumptions, parseNum(target.value) ?? 0);
+			setA(fd.key as keyof Assumptions, parsed ?? 0);
 		} else {
 			const key = fd.key as keyof Facts;
-			const parsed = parseNum(target.value);
 			const v = parsed === null && NON_NULLABLE_FACT_KEYS.has(key) ? (cur.f as any)[key] : parsed;
 			setF(key, v);
 		}
-		target.value = String(fieldValue(fd) ?? '');
+		target.value = numText(fieldValue(fd));
 	}
 	function onTextChange(fd: FieldDef, raw: string) {
 		setF(fd.key as keyof Facts, raw || null);
@@ -472,7 +468,7 @@
 								{/if}
 								<div style="display:flex; align-items:center; gap:5.6px;">
 									{#if fd.kind === 'num'}
-										<input id={fieldId} type="text" inputmode="decimal" value={fieldValue(fd) ?? ''} onchange={(e) => onFieldChange(fd, e.target as HTMLInputElement)} placeholder="not stated" style={inputStyle(missing, fd.width ?? 92)} />
+										<input id={fieldId} type="text" inputmode="decimal" value={numText(fieldValue(fd))} onchange={(e) => onFieldChange(fd, e.target as HTMLInputElement)} placeholder="not stated" style={inputStyle(missing, fd.width ?? 92)} />
 										<span style="color:#9397ab; font-size:11px; min-width:26px;">{fd.unit}</span>
 									{:else if fd.kind === 'text'}
 										<input id={fieldId} type="text" value={fieldValue(fd) ?? ''} onchange={(e) => onTextChange(fd, (e.target as HTMLInputElement).value)} placeholder="not stated" style={inputStyle(missing, 170)} />
@@ -531,7 +527,7 @@
 							{/if}
 							<div style="display:flex; align-items:center; gap:5.6px;">
 								{#if fd.kind === 'num'}
-									<input id={fieldId} type="text" inputmode="decimal" value={fieldValue(fd)} onchange={(e) => onFieldChange(fd, e.target as HTMLInputElement)} style={inputStyle(false, 76)} />
+									<input id={fieldId} type="text" inputmode="decimal" value={numText(fieldValue(fd))} onchange={(e) => onFieldChange(fd, e.target as HTMLInputElement)} style={inputStyle(false, 76)} />
 									<span style="color:#9397ab; font-size:11px; min-width:26px;">{fd.unit}</span>
 								{:else if fd.kind === 'switch'}
 									<button type="button" onclick={() => toggleSwitch(fd)} style="cursor:pointer; border:1px solid {fieldValue(fd) ? '#5d5294' : '#3f424d'}; border-radius:3px; padding:2px 8px; font-size:11.5px; background:{fieldValue(fd) ? '#2b2741' : 'transparent'}; color:{fieldValue(fd) ? '#d2cefd' : '#9397ab'};">{fieldValue(fd) ? fd.onLabel : fd.offLabel}</button>
