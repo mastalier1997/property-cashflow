@@ -284,7 +284,7 @@ export function calc(f: Facts, a: Assumptions, priceOv?: number, rentOv?: number
 	const nkTotal = nk.reduce((s, x) => s + x.v, 0);
 	const equity = price + nkTotal - loan;
 	const ruecklageDerived = f.ruecklageInBk || f.ruecklage === null;
-	const ruecklage = f.ruecklageInBk || f.ruecklage === null ? 0.9 * area : (f.ruecklage as number);
+	const ruecklage = ruecklageDerived ? 0.9 * area : (f.ruecklage as number);
 	const vac = (rent * a.leerstand) / 100;
 	const mgmt = (rent * a.verwaltung) / 100;
 	const noi = rent - vac - ruecklage - a.instand - mgmt;
@@ -296,8 +296,7 @@ export function calc(f: Facts, a: Assumptions, priceOv?: number, rentOv?: number
 	const depr = (price * 0.8 * 0.015) / 12;
 	const taxable = noi - interest - depr;
 	const tax = a.resident ? (taxable * a.steuer) / 100 : (Math.max(0, taxable) * a.steuer) / 100;
-	const factor = r > 0 ? r / (1 - Math.pow(1 + r, -a.laufzeit * 12)) : 1 / (a.laufzeit * 12);
-	const bePrice = noi / ((a.ltv / 100) * factor);
+	const bePrice = noi / ((a.ltv / 100) * payment(1, a));
 	const beRent = (ruecklage + a.instand + pay) / (1 - a.leerstand / 100 - a.verwaltung / 100);
 	return {
 		price, rent, area, hasArea, loan, nk, nkTotal, nkPct: (nkTotal / price) * 100,
@@ -343,7 +342,7 @@ export function rules(f: Facts, a: Assumptions, c: CalcResult): Flag[] {
 	if (f.baujahr === null) out.push({ sev: B, title: 'Baujahr not stated',
 		why: 'Baujahr decides whether the Mietrechtsgesetz Richtwert applies and whether Altbau Erhaltungspflicht sits with the owner. Every rent figure below is provisional until it is known.',
 		docs: ['Bauakt (MA 37)', 'Energieausweis', 'Grundbuchauszug'] });
-	if (f.ruecklageInBk || f.ruecklage === null) out.push({ sev: B, title: 'Instandhaltungsrücklage not separately stated',
+	if (c.ruecklageDerived) out.push({ sev: B, title: 'Instandhaltungsrücklage not separately stated',
 		why: f.ruecklageInBk ? 'The listing folds the Rücklage into the Betriebskosten figure, so the split is unknown. Rücklage is modelled at 0.90 €/m² and is not a measured value.' : 'No Rücklage figure at all. Modelled at 0.90 €/m².',
 		docs: ['Rücklagenstand', 'Wirtschaftsplan', 'Eigentümerversammlungs-Protokolle (3 Jahre)'] });
 	if (f.tenancy && f.mieteNetto !== null && f.mieteNetto < a.miete * 0.85) out.push({ sev: B, title: 'Sitting tenant well below the assumed Nettomiete',
@@ -393,6 +392,10 @@ export function niceStep(x: number): number {
 
 /* ---------- chart geometry ---------- */
 
+/** SVG viewBox size; the page positions its HTML labels against the same box. */
+export const CHART_W = 760;
+export const CHART_H = 316;
+
 export interface ChartTick {
 	pos: number;
 	label: string;
@@ -412,24 +415,24 @@ export interface ChartResult {
 }
 
 export function chart(f: Facts, a: Assumptions, c: CalcResult, sweep: 'rent' | 'price', market: Market, showMarketBand: boolean): ChartResult {
-	const W = 760, H = 316, L = 62, R = 14, T = 12, B = 34;
-	const plotX = L, plotR = W - R, plotY = T, axisY = H - B, plotW = plotR - L, plotH = axisY - T;
+	const L = 62, R = 14, T = 12, B = 34;
+	const plotX = L, plotR = CHART_W - R, plotY = T, axisY = CHART_H - B, plotW = plotR - L, plotH = axisY - T;
 	const isRent = sweep === 'rent';
 	const base = isRent ? a.miete : f.preis;
-	const cross0 = isRent ? c.beRent : c.bePrice;
+	const cross = isRent ? c.beRent : c.bePrice;
+	const cfAt = (x: number) => (isRent ? calc(f, a, undefined, x) : calc(f, a, x, undefined)).cf;
 	let xMin = isRent ? Math.max(0, base * 0.55) : base * 0.62;
 	let xMax = isRent ? base * 1.5 : base * 1.32;
-	if (cross0 > 0 && isFinite(cross0)) {
+	if (cross > 0 && isFinite(cross)) {
 		const m = (xMax - xMin) * 0.12;
-		if (cross0 < xMin + m) xMin = Math.max(0, cross0 - m);
-		if (cross0 > xMax - m) xMax = cross0 + m;
+		if (cross < xMin + m) xMin = Math.max(0, cross - m);
+		if (cross > xMax - m) xMax = cross + m;
 	}
 	const N = 60;
 	const pts: [number, number][] = [];
 	for (let i = 0; i <= N; i++) {
 		const x = xMin + ((xMax - xMin) * i) / N;
-		const cc = isRent ? calc(f, a, undefined, x) : calc(f, a, x, undefined);
-		pts.push([x, cc.cf]);
+		pts.push([x, cfAt(x)]);
 	}
 	let yLo = Math.min(0, ...pts.map((p) => p[1]));
 	let yHi = Math.max(0, ...pts.map((p) => p[1]));
@@ -440,7 +443,6 @@ export function chart(f: Facts, a: Assumptions, c: CalcResult, sweep: 'rent' | '
 	const my = (y: number) => axisY - ((y - yLo) / (yHi - yLo)) * plotH;
 	const path = pts.map((p, i) => (i ? 'L' : 'M') + mx(p[0]).toFixed(1) + ' ' + my(p[1]).toFixed(1)).join(' ');
 	const zeroY = my(0);
-	const cross = isRent ? c.beRent : c.bePrice;
 	const hasCross = cross >= xMin && cross <= xMax;
 	const crossX = mx(cross);
 	const step = niceStep((yHi - yLo) / 5);
@@ -452,8 +454,7 @@ export function chart(f: Facts, a: Assumptions, c: CalcResult, sweep: 'rent' | '
 	const xTicks: ChartTick[] = [];
 	for (let i = 0; i <= 4; i++) {
 		const x = xMin + ((xMax - xMin) * i) / 4;
-		const cc = isRent ? calc(f, a, undefined, x) : calc(f, a, x, undefined);
-		xTicks.push({ pos: mx(x), label: eur(x), cfLabel: eurS(cc.cf) });
+		xTicks.push({ pos: mx(x), label: eur(x), cfLabel: eurS(cfAt(x)) });
 	}
 	const bandLo = isRent ? market.lo * c.area : beAtRent(f, a, market.lo * c.area);
 	const bandHi = isRent ? market.hi * c.area : beAtRent(f, a, market.hi * c.area);
