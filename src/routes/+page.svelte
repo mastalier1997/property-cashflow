@@ -2,7 +2,7 @@
 	import { numText, parseNum } from '$lib/num';
 	import {
 		allCases, listingText, KASE_ORDER, calc, hold, rules, chart,
-		eur, eurS, pc, plural, niceStep,
+		eur, eurS, pc, plural, niceStep, CHART_W, CHART_H,
 		type Case, type Facts, type Assumptions, type Severity, type Kase
 	} from '$lib/underwriting';
 
@@ -52,7 +52,7 @@
 		setTimeout(() => (phases[id] = 'extracted'), 1400);
 	}
 
-	// ponytail: `any`-cast field access — setF/setA plus the fieldValue/sliderValue/sliderOrig
+	// ponytail: `any`-cast field access — setF/setA plus the fieldValue/sliderRead
 	// readers below. A typed per-field union isn't worth it for a mockup;
 	// Phase 3's Zod schema (plan.md §3.4) replaces this whole edit surface.
 	function setF(key: keyof Facts, v: unknown) {
@@ -62,8 +62,11 @@
 		(cur.a as any)[key] = v;
 	}
 
+	// "not stated / not analysed" background
+	const HATCH = 'repeating-linear-gradient(135deg,#292b31 0 5px,#2b2741 5px 10px)';
+
 	function inputStyle(missing: boolean, w: number) {
-		return `width:${w}px; padding:2px 5px; font-size:12.5px; font-variant-numeric:tabular-nums lining-nums; color:${missing ? '#b5abfc' : '#f3f5fe'}; background:${missing ? 'repeating-linear-gradient(135deg,#292b31 0 5px,#2b2741 5px 10px)' : '#232532'}; border:0; border-bottom:1px ${missing ? 'dashed #7969b8' : 'solid #9397ab'}; border-radius:2px 2px 0 0;`;
+		return `width:${w}px; padding:2px 5px; font-size:12.5px; font-variant-numeric:tabular-nums lining-nums; color:${missing ? '#b5abfc' : '#f3f5fe'}; background:${missing ? HATCH : '#232532'}; border:0; border-bottom:1px ${missing ? 'dashed #7969b8' : 'solid #9397ab'}; border-radius:2px 2px 0 0;`;
 	}
 
 	interface FieldDef {
@@ -79,6 +82,8 @@
 		derivedNote?: string;
 	}
 
+	const YES_NO: [string, string][] = [['yes', 'yes'], ['no', 'no']];
+
 	function buildFactGroups(): { title: string; note: string; fields: FieldDef[] }[] {
 		const groups: { title: string; note: string; fields: FieldDef[] }[] = [
 			{ title: 'Object', note: '', fields: [
@@ -90,11 +95,11 @@
 				{ label: 'City / PLZ', kind: 'text', key: 'ort', scope: 'f' }
 			] },
 			{ title: 'Building and fittings', note: 'feeds the rules engine', fields: [
-				{ label: 'Lift', kind: 'pick', key: 'lift', scope: 'f', options: [['yes', 'yes'], ['no', 'no']] },
-				{ label: 'Keller', kind: 'pick', key: 'keller', scope: 'f', options: [['yes', 'yes'], ['no', 'no']] },
-				{ label: 'Balkon / Terrasse', kind: 'pick', key: 'balkon', scope: 'f', options: [['yes', 'yes'], ['no', 'no']] },
-				{ label: 'Parkplatz', kind: 'pick', key: 'parkplatz', scope: 'f', options: [['yes', 'yes'], ['no', 'no']] },
-				{ label: 'Furnished', kind: 'pick', key: 'moebliert', scope: 'f', options: [['yes', 'yes'], ['no', 'no']] },
+				{ label: 'Lift', kind: 'pick', key: 'lift', scope: 'f', options: YES_NO },
+				{ label: 'Keller', kind: 'pick', key: 'keller', scope: 'f', options: YES_NO },
+				{ label: 'Balkon / Terrasse', kind: 'pick', key: 'balkon', scope: 'f', options: YES_NO },
+				{ label: 'Parkplatz', kind: 'pick', key: 'parkplatz', scope: 'f', options: YES_NO },
+				{ label: 'Furnished', kind: 'pick', key: 'moebliert', scope: 'f', options: YES_NO },
 				{ label: 'Heizungsart', kind: 'pick', key: 'heizung', scope: 'f', options: [['Fernwärme', 'Fernwärme'], ['Gas', 'Gas'], ['Elektro', 'Elektro'], ['Wärmepumpe', 'WP'], ['Pellets', 'Pellets'], ['other', 'other']] },
 				{ label: 'HWB', kind: 'num', key: 'hwb', scope: 'f', unit: 'kWh', width: 88 },
 				{ label: 'fGEE', kind: 'num', key: 'fgee', scope: 'f', unit: '', width: 88 }
@@ -102,21 +107,21 @@
 			{ title: 'Running costs', note: 'per month', fields: [
 				{ label: 'Betriebskosten', kind: 'num', key: 'bk', scope: 'f', unit: '€', width: 72 },
 				{ label: 'Instandhaltungsrücklage', kind: 'num', key: 'ruecklage', scope: 'f', unit: '€', width: 72,
-					derivedNote: cur.f.ruecklageInBk ? (c.hasArea ? 'modelled 0.90 €/m² = € ' + Math.round(0.9 * (cur.f.flaeche ?? 0)) : 'not modellable — Wohnfläche missing') : undefined },
+					derivedNote: cur.f.ruecklageInBk ? (c.hasArea ? 'modelled 0.90 €/m² = € ' + Math.round(c.ruecklage) : 'not modellable — Wohnfläche missing') : undefined },
 				{ label: 'Rücklage folded into BK', kind: 'switch', key: 'ruecklageInBk', scope: 'f', onLabel: 'yes — split unknown', offLabel: 'no — stated separately' }
 			] },
 			{ title: 'Acquisition', note: '', fields: [
 				{ label: 'Maklerprovision', kind: 'num', key: 'makler', scope: 'f', unit: '%', width: 56 },
 				{ label: 'Vertragserrichtung', kind: 'num', key: 'vertrag', scope: 'f', unit: '%', width: 56 },
 				{ label: 'Seller', kind: 'pick', key: 'verkaeufer', scope: 'f', options: [['private', 'private'], ['agency', 'agency']] },
-				{ label: 'Doppelmakler disclosed', kind: 'pick', key: 'doppelmakler', scope: 'f', options: [['yes', 'yes'], ['no', 'no']] },
-				{ label: 'Wirtsch. Naheverhältnis', kind: 'pick', key: 'nahe', scope: 'f', options: [['yes', 'yes'], ['no', 'no']] }
+				{ label: 'Doppelmakler disclosed', kind: 'pick', key: 'doppelmakler', scope: 'f', options: YES_NO },
+				{ label: 'Wirtsch. Naheverhältnis', kind: 'pick', key: 'nahe', scope: 'f', options: YES_NO }
 			] },
 			{ title: 'Existing tenancy', note: cur.f.tenancy ? 'listing states a sitting tenant' : 'none in listing',
 				fields: cur.f.tenancy ? [
 					{ label: 'Nettomiete', kind: 'num', key: 'mieteNetto', scope: 'f', unit: '€', width: 72 },
 					{ label: 'Lease end', kind: 'text', key: 'leaseEnd', scope: 'f' },
-					{ label: 'Furnished', kind: 'pick', key: 'mieteMoebliert', scope: 'f', options: [['yes', 'yes'], ['no', 'no']] }
+					{ label: 'Furnished', kind: 'pick', key: 'mieteMoebliert', scope: 'f', options: YES_NO }
 				] : [] }
 		];
 		return groups.filter((g) => g.fields.length);
@@ -189,11 +194,8 @@
 	}
 	const sliderDefs = $derived(buildSliderDefs());
 
-	function sliderValue(s: SliderDef): number {
-		return s.key === 'preis' ? cur.f.preis : (cur.a as any)[s.key];
-	}
-	function sliderOrig(s: SliderDef): number {
-		return s.key === 'preis' ? origCur.f.preis : (origCur.a as any)[s.key];
+	function sliderRead(cs: Case, s: SliderDef): number {
+		return s.key === 'preis' ? cs.f.preis : (cs.a as any)[s.key];
 	}
 	function onSliderInput(s: SliderDef, raw: string) {
 		const v = parseFloat(raw);
@@ -202,7 +204,7 @@
 
 	function lab(x: number, y: number, anchor: 'start' | 'middle' | 'end', color: string, size: number) {
 		const tx = anchor === 'end' ? '-100%' : anchor === 'middle' ? '-50%' : '0';
-		return `position:absolute; left:${((x / 760) * 100).toFixed(3)}%; top:${((y / 316) * 100).toFixed(3)}%; transform:translate(${tx},-50%); font-size:${size}px; color:${color}; white-space:nowrap; pointer-events:none; font-variant-numeric:tabular-nums lining-nums;`;
+		return `position:absolute; left:${((x / CHART_W) * 100).toFixed(3)}%; top:${((y / CHART_H) * 100).toFixed(3)}%; transform:translate(${tx},-50%); font-size:${size}px; color:${color}; white-space:nowrap; pointer-events:none; font-variant-numeric:tabular-nums lining-nums;`;
 	}
 
 	function rowStyles(kind: 'main' | 'sub' | 'total') {
@@ -300,10 +302,10 @@
 			const g = cc.bePrice - cf2.preis;
 			const gPct = (g / cf2.preis) * 100;
 			const chips = analysed
-				? [nb ? chip(nb + (nb === 1 ? ' blocker' : ' blockers'), true) : chip('no blockers', false)]
-						.concat(nw ? [chip(nw + (nw === 1 ? ' warning' : ' warnings'), false)] : [])
+				? [nb ? chip(plural(nb, 'blocker'), true) : chip('no blockers', false)]
+						.concat(nw ? [chip(plural(nw, 'warning'), false)] : [])
 						.concat(cs.provider.fallback ? [chip('fallback parser', true)] : [])
-				: [{ label: 'not analysed', style: 'border:1px dashed #7969b8; border-radius:3px; padding:1px 6px; font-size:11px; color:#b5abfc; background:repeating-linear-gradient(135deg,#292b31 0 5px,#2b2741 5px 10px);' }];
+				: [{ label: 'not analysed', style: 'border:1px dashed #7969b8; border-radius:3px; padding:1px 6px; font-size:11px; color:#b5abfc; background:' + HATCH + ';' }];
 			const meta = [
 				cf2.baujahr === null ? 'Baujahr not stated' : 'Baujahr ' + cf2.baujahr,
 				cf2.heizung,
@@ -364,6 +366,52 @@
 	<title>Prüfbericht — Underwriting</title>
 </svelte:head>
 
+{#snippet sectionHead(title: string, note: string, spaced = false)}
+	<div style="display:flex; align-items:baseline; gap:8.4px; padding-bottom:4px; border-bottom:1px solid #3f424d;{spaced ? ' margin-top:22.4px;' : ''}">
+		<span style="font-weight:500; font-size:13px;">{title}</span>
+		<span style="color:#9397ab; font-size:11px;">{note}</span>
+	</div>
+{/snippet}
+
+{#snippet segmented(options: [string, string][], current: string, pick: (v: string) => void)}
+	<div style="display:flex; gap:2px; border:1px solid #3f424d; border-radius:4px; padding:2px;">
+		{#each options as [val, label]}
+			<button type="button" onclick={() => pick(val)} style="cursor:pointer; border:0; border-radius:3px; padding:3px 9px; font-size:11.5px; background:{current === val ? '#3f424d' : 'transparent'}; color:{current === val ? '#f3f5fe' : '#9397ab'};">{label}</button>
+		{/each}
+	</div>
+{/snippet}
+
+{#snippet ledger(rows: { k: string; n: string; v: string; kind: 'main' | 'sub' | 'total' }[])}
+	{#each rows as r}
+		{@const s = rowStyles(r.kind)}
+		<div style={s.row}>
+			<span style={s.label}>{r.k}</span>
+			<span style={s.note}>{r.n}</span>
+			<span style={s.val}>{r.v}</span>
+		</div>
+	{/each}
+{/snippet}
+
+{#snippet fieldLabel(fd: FieldDef, fieldId: string)}
+	{#if fd.kind === 'num' || fd.kind === 'text'}
+		<label for={fieldId} style="color:#9397ab; font-size:12px;">{fd.label}</label>
+	{:else}
+		<span style="color:#9397ab; font-size:12px;">{fd.label}</span>
+	{/if}
+{/snippet}
+
+{#snippet switchButton(fd: FieldDef)}
+	<button type="button" onclick={() => toggleSwitch(fd)} style="cursor:pointer; border:1px solid {fieldValue(fd) ? '#5d5294' : '#3f424d'}; border-radius:3px; padding:2px 8px; font-size:11.5px; background:{fieldValue(fd) ? '#2b2741' : 'transparent'}; color:{fieldValue(fd) ? '#d2cefd' : '#9397ab'};">{fieldValue(fd) ? fd.onLabel : fd.offLabel}</button>
+{/snippet}
+
+{#snippet headline(label: string, value: string, sub: string, color = '#e9e9ed')}
+	<div style="padding:11.2px 14px; border-right:1px solid #292b31;">
+		<div style="color:#9397ab; font-size:11.5px;">{label}</div>
+		<div style="font-size:34px; line-height:1.1; letter-spacing:-0.02em; margin:2.8px 0; color:{color};">{value}</div>
+		<div style="color:#9397ab; font-size:11.5px;">{sub}</div>
+	</div>
+{/snippet}
+
 <div style="min-height:100vh; background:#161826; font-variant-numeric:tabular-nums lining-nums;">
 	<div style="position:sticky; top:0; z-index:10; display:flex; align-items:center; gap:11.2px; padding:9px 20px 8px; background:#161826; border-bottom:1px solid #292b31;">
 		<button type="button" onclick={() => (screen = 'list')} style="cursor:pointer; border:0; background:transparent; padding:0; font-weight:500; font-size:13px; letter-spacing:-0.01em; color:{screen === 'list' ? '#e9e9ed' : '#9397ab'};">Prüfbericht</button>
@@ -373,10 +421,7 @@
 		<span style="color:#9397ab; font-size:12px;">{objectLine}</span>
 		<div style="flex:1;"></div>
 		{#if screen !== 'list'}
-			<div style="display:flex; gap:2px; border:1px solid #3f424d; border-radius:4px; padding:2px;">
-				<button type="button" onclick={() => (screen = 'input')} style="cursor:pointer; border:0; border-radius:3px; padding:3px 9px; font-size:11.5px; background:{screen === 'input' ? '#3f424d' : 'transparent'}; color:{screen === 'input' ? '#f3f5fe' : '#9397ab'};">Input</button>
-				<button type="button" onclick={() => (screen = 'result')} style="cursor:pointer; border:0; border-radius:3px; padding:3px 9px; font-size:11.5px; background:{screen === 'result' ? '#3f424d' : 'transparent'}; color:{screen === 'result' ? '#f3f5fe' : '#9397ab'};">Result</button>
-			</div>
+			{@render segmented([['input', 'Input'], ['result', 'Result']], screen, (v) => (screen = v as Screen))}
 		{/if}
 	</div>
 
@@ -453,19 +498,12 @@
 			<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(330px, 1fr)); gap:16.8px 22.4px; margin-top:16.8px; align-items:start;">
 				{#each factGroups as g}
 					<div>
-						<div style="display:flex; align-items:baseline; gap:8.4px; padding-bottom:4px; border-bottom:1px solid #3f424d;">
-							<span style="font-weight:500; font-size:13px;">{g.title}</span>
-							<span style="color:#9397ab; font-size:11px;">{g.note}</span>
-						</div>
+						{@render sectionHead(g.title, g.note)}
 						{#each g.fields as fd}
 							{@const missing = fieldMissing(fd)}
 							{@const fieldId = fd.scope + '-' + fd.key}
 							<div style="display:grid; grid-template-columns:150px 1fr; align-items:center; gap:8.4px; min-height:27px; border-bottom:1px solid #232532;">
-								{#if fd.kind === 'num' || fd.kind === 'text'}
-									<label for={fieldId} style="color:#9397ab; font-size:12px;">{fd.label}</label>
-								{:else}
-									<span style="color:#9397ab; font-size:12px;">{fd.label}</span>
-								{/if}
+								{@render fieldLabel(fd, fieldId)}
 								<div style="display:flex; align-items:center; gap:5.6px;">
 									{#if fd.kind === 'num'}
 										<input id={fieldId} type="text" inputmode="decimal" value={numText(fieldValue(fd))} onchange={(e) => onFieldChange(fd, e.target as HTMLInputElement)} placeholder="not stated" style={inputStyle(missing, fd.width ?? 92)} />
@@ -479,7 +517,7 @@
 											{/each}
 										</div>
 									{:else if fd.kind === 'switch'}
-										<button type="button" onclick={() => toggleSwitch(fd)} style="cursor:pointer; border:1px solid {fieldValue(fd) ? '#5d5294' : '#3f424d'}; border-radius:3px; padding:2px 8px; font-size:11.5px; background:{fieldValue(fd) ? '#2b2741' : 'transparent'}; color:{fieldValue(fd) ? '#d2cefd' : '#9397ab'};">{fieldValue(fd) ? fd.onLabel : fd.offLabel}</button>
+										{@render switchButton(fd)}
 									{/if}
 									{#if missing && fd.kind !== 'switch'}
 										<span style="color:#b5abfc; font-size:10.5px; letter-spacing:0.02em;">not stated</span>
@@ -495,10 +533,7 @@
 			</div>
 
 			<div style="margin-top:22.4px;">
-				<div style="display:flex; align-items:baseline; gap:8.4px; padding-bottom:4px; border-bottom:1px solid #3f424d;">
-					<span style="font-weight:500; font-size:13px;">Verify these claims</span>
-					<span style="color:#9397ab; font-size:11px;">{cur.claims.length} unverified assertions, quoted as written</span>
-				</div>
+				{@render sectionHead('Verify these claims', `${cur.claims.length} unverified assertions, quoted as written`)}
 				{#each cur.claims as cl, i}
 					{@const on = !!checked[kase + i]}
 					<div style="display:grid; grid-template-columns:18px 1fr; gap:11.2px; padding:9px 0; border-bottom:1px solid #232532;">
@@ -512,25 +547,18 @@
 			</div>
 
 			<div style="margin-top:22.4px;">
-				<div style="display:flex; align-items:baseline; gap:8.4px; padding-bottom:4px; border-bottom:1px solid #3f424d;">
-					<span style="font-weight:500; font-size:13px;">Assumptions</span>
-					<span style="color:#9397ab; font-size:11px;">defaults pre-filled, all editable</span>
-				</div>
+				{@render sectionHead('Assumptions', 'defaults pre-filled, all editable')}
 				<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:0 22.4px;">
 					{#each assumFields as fd}
 						{@const fieldId = fd.scope + '-' + fd.key}
 						<div style="display:grid; grid-template-columns:1fr auto; align-items:center; gap:8.4px; min-height:27px; border-bottom:1px solid #232532;">
-							{#if fd.kind === 'num'}
-								<label for={fieldId} style="color:#9397ab; font-size:12px;">{fd.label}</label>
-							{:else}
-								<span style="color:#9397ab; font-size:12px;">{fd.label}</span>
-							{/if}
+							{@render fieldLabel(fd, fieldId)}
 							<div style="display:flex; align-items:center; gap:5.6px;">
 								{#if fd.kind === 'num'}
 									<input id={fieldId} type="text" inputmode="decimal" value={numText(fieldValue(fd))} onchange={(e) => onFieldChange(fd, e.target as HTMLInputElement)} style={inputStyle(false, 76)} />
 									<span style="color:#9397ab; font-size:11px; min-width:26px;">{fd.unit}</span>
 								{:else if fd.kind === 'switch'}
-									<button type="button" onclick={() => toggleSwitch(fd)} style="cursor:pointer; border:1px solid {fieldValue(fd) ? '#5d5294' : '#3f424d'}; border-radius:3px; padding:2px 8px; font-size:11.5px; background:{fieldValue(fd) ? '#2b2741' : 'transparent'}; color:{fieldValue(fd) ? '#d2cefd' : '#9397ab'};">{fieldValue(fd) ? fd.onLabel : fd.offLabel}</button>
+									{@render switchButton(fd)}
 								{/if}
 							</div>
 						</div>
@@ -550,7 +578,7 @@
 			{#if blockers.length > 0}
 				<div style="border:1px solid #9184d9; border-left:3px solid #9184d9; border-radius:3px; background:#2b2741; padding:9px 12px; margin-bottom:11.2px;">
 					<div style="display:flex; align-items:baseline; gap:8.4px;">
-						<span style="color:#d2cefd; font-weight:500; font-size:13px;">{blockers.length} {blockers.length === 1 ? 'blocker unresolved' : 'blockers unresolved'}</span>
+						<span style="color:#d2cefd; font-weight:500; font-size:13px;">{plural(blockers.length, 'blocker')} unresolved</span>
 						<span style="color:#b5abfc; font-size:12px;">— the figures below are conditional and the yield is withheld</span>
 					</div>
 					<div style="display:flex; flex-wrap:wrap; gap:5.6px; margin-top:5.6px;">
@@ -562,21 +590,9 @@
 			{/if}
 
 			<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:0; border:1px solid #3f424d; border-radius:3px; overflow:hidden;">
-				<div style="padding:11.2px 14px; border-right:1px solid #292b31;">
-					<div style="color:#9397ab; font-size:11.5px;">Monthly cash flow</div>
-					<div style="font-size:34px; line-height:1.1; letter-spacing:-0.02em; margin:2.8px 0; color:#e9e9ed;">{eurS(c.cf)}</div>
-					<div style="color:#9397ab; font-size:11.5px;">{eurS(c.cfTax)} after tax at {pc(cur.a.steuer, 0)}{cur.a.resident ? ', losses offset salary' : ''}</div>
-				</div>
-				<div style="padding:11.2px 14px; border-right:1px solid #292b31;">
-					<div style="color:#9397ab; font-size:11.5px;">Break-even purchase price</div>
-					<div style="font-size:34px; line-height:1.1; letter-spacing:-0.02em; color:#e9e9ed; margin:2.8px 0;">{eur(c.bePrice)}</div>
-					<div style="color:#9397ab; font-size:11.5px;">{gap < 0 ? eur(-gap) + ' below asking (' + pc((-gap / cur.f.preis) * 100, 0) + ')' : eur(gap) + ' above asking'}</div>
-				</div>
-				<div style="padding:11.2px 14px; border-right:1px solid #292b31;">
-					<div style="color:#9397ab; font-size:11.5px;">Asking price</div>
-					<div style="font-size:34px; line-height:1.1; letter-spacing:-0.02em; color:#b2b6ca; margin:2.8px 0;">{eur(cur.f.preis)}</div>
-					<div style="color:#9397ab; font-size:11.5px;">{c.hasArea ? eur(cur.f.preis / c.area) + ' / m²' : 'no €/m² — Wohnfläche missing'}, total outlay {eur(stackTotal)}</div>
-				</div>
+				{@render headline('Monthly cash flow', eurS(c.cf), `${eurS(c.cfTax)} after tax at ${pc(cur.a.steuer, 0)}${cur.a.resident ? ', losses offset salary' : ''}`)}
+				{@render headline('Break-even purchase price', eur(c.bePrice), gap < 0 ? eur(-gap) + ' below asking (' + pc((-gap / cur.f.preis) * 100, 0) + ')' : eur(gap) + ' above asking')}
+				{@render headline('Asking price', eur(cur.f.preis), `${c.hasArea ? eur(cur.f.preis / c.area) + ' / m²' : 'no €/m² — Wohnfläche missing'}, total outlay ${eur(stackTotal)}`, '#b2b6ca')}
 				<div style="padding:11.2px 14px;">
 					<div style="color:#9397ab; font-size:11.5px;">Yield</div>
 					{#if blockers.length === 0}
@@ -599,10 +615,7 @@
 
 			<div style="display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:22.4px; margin-top:22.4px; align-items:start;">
 				<div>
-					<div style="display:flex; align-items:baseline; gap:8.4px; padding-bottom:4px; border-bottom:1px solid #3f424d;">
-						<span style="font-weight:500; font-size:13px;">Cost stack</span>
-						<span style="color:#9397ab; font-size:11px;">day one</span>
-					</div>
+					{@render sectionHead('Cost stack', 'day one')}
 					<div style="display:flex; height:16px; margin:9px 0 4px; border:1px solid #3f424d;">
 						{#each stackParts as s}
 							<div title={s.k} style="width:{((s.v / stackTotal) * 100).toFixed(2)}%; background:{s.fill}; border-right:1px solid #161826;"></div>
@@ -612,14 +625,7 @@
 						<span>Kaufpreis {pc((c.price / stackTotal) * 100)}</span>
 						<span>Nebenkosten {pc((c.nkTotal / c.price) * 100)} of price</span>
 					</div>
-					{#each costRows as r}
-						{@const s = rowStyles(r.kind)}
-						<div style={s.row}>
-							<span style={s.label}>{r.k}</span>
-							<span style={s.note}>{r.n}</span>
-							<span style={s.val}>{r.v}</span>
-						</div>
-					{/each}
+					{@render ledger(costRows)}
 					<div style="display:flex; height:16px; margin:14px 0 4px; border:1px solid #3f424d;">
 						<div style="width:{((c.equity / (c.equity + c.loan)) * 100).toFixed(2)}%; background:#796cbf;"></div>
 						<div style="flex:1; background:#3f424d;"></div>
@@ -629,18 +635,8 @@
 						<span style="color:#9397ab;">Loan {eur(c.loan)} at {pc(cur.a.ltv, 0)} LTV</span>
 					</div>
 
-					<div style="display:flex; align-items:baseline; gap:8.4px; padding-bottom:4px; border-bottom:1px solid #3f424d; margin-top:22.4px;">
-						<span style="font-weight:500; font-size:13px;">Monthly picture</span>
-						<span style="color:#9397ab; font-size:11px;">first month, {pc(cur.a.zins)} fixed</span>
-					</div>
-					{#each monthlyRows as r}
-						{@const s = rowStyles(r.kind)}
-						<div style={s.row}>
-							<span style={s.label}>{r.k}</span>
-							<span style={s.note}>{r.n}</span>
-							<span style={s.val}>{r.v}</span>
-						</div>
-					{/each}
+					{@render sectionHead('Monthly picture', `first month, ${pc(cur.a.zins)} fixed`, true)}
+					{@render ledger(monthlyRows)}
 					<div style="display:flex; height:12px; margin-top:9px; border:1px solid #3f424d;">
 						<div style="width:{((c.interest / c.pay) * 100).toFixed(2)}%; background:#796cbf;"></div>
 						<div style="flex:1; background:#3f424d;"></div>
@@ -652,14 +648,11 @@
 				</div>
 
 				<div>
-					<div style="display:flex; align-items:baseline; gap:8.4px; padding-bottom:4px; border-bottom:1px solid #3f424d;">
-						<span style="font-weight:500; font-size:13px;">Live controls</span>
-						<span style="color:#9397ab; font-size:11px;">tick marks the extracted value</span>
-					</div>
+					{@render sectionHead('Live controls', 'tick marks the extracted value')}
 					<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(215px,1fr)); gap:0 22.4px; margin-top:5.6px;">
 						{#each sliderDefs as s}
-							{@const val = sliderValue(s)}
-							{@const ref = sliderOrig(s)}
+							{@const val = sliderRead(cur, s)}
+							{@const ref = sliderRead(origCur, s)}
 							{@const rpct = ((ref - s.min) / (s.max - s.min)) * 100}
 							{@const moved = Math.abs(val - ref) > s.step / 2}
 							<div style="padding:4px 0 2.8px;">
@@ -683,13 +676,10 @@
 					<div style="display:flex; align-items:baseline; gap:11.2px; padding-bottom:4px; border-bottom:1px solid #3f424d; margin-top:16.8px;">
 						<span style="font-weight:500; font-size:13px;">Cash flow against {sweep === 'rent' ? 'Nettomiete' : 'Kaufpreis'}</span>
 						<div style="flex:1;"></div>
-						<div style="display:flex; gap:2px; border:1px solid #3f424d; border-radius:4px; padding:2px;">
-							<button type="button" onclick={() => (sweep = 'rent')} style="cursor:pointer; border:0; border-radius:3px; padding:3px 9px; font-size:11.5px; background:{sweep === 'rent' ? '#3f424d' : 'transparent'}; color:{sweep === 'rent' ? '#f3f5fe' : '#9397ab'};">Nettomiete</button>
-							<button type="button" onclick={() => (sweep = 'price')} style="cursor:pointer; border:0; border-radius:3px; padding:3px 9px; font-size:11.5px; background:{sweep === 'price' ? '#3f424d' : 'transparent'}; color:{sweep === 'price' ? '#f3f5fe' : '#9397ab'};">Kaufpreis</button>
-						</div>
+						{@render segmented([['rent', 'Nettomiete'], ['price', 'Kaufpreis']], sweep, (v) => (sweep = v as 'rent' | 'price'))}
 					</div>
 					<div style="position:relative; margin-top:8.4px;">
-						<svg viewBox="0 0 760 316" width="100%" style="display:block;" role="img" aria-label="Cash flow versus {sweep === 'rent' ? 'Nettomiete' : 'Kaufpreis'}, {ch.crossLabel}">
+						<svg viewBox="0 0 {CHART_W} {CHART_H}" width="100%" style="display:block;" role="img" aria-label="Cash flow versus {sweep === 'rent' ? 'Nettomiete' : 'Kaufpreis'}, {ch.crossLabel}">
 							<rect x={ch.plotX} y={ch.zeroY} width={ch.plotW} height={ch.belowH} fill="rgba(145,132,217,0.11)"></rect>
 							{#if ch.hasBand}
 								<rect x={ch.bandX} y={ch.plotY} width={ch.bandW} height={ch.plotH} fill="rgba(147,151,171,0.10)"></rect>
@@ -740,10 +730,7 @@
 
 			<div style="display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:22.4px; margin-top:22.4px; align-items:start;">
 				<div>
-					<div style="display:flex; align-items:baseline; gap:8.4px; padding-bottom:4px; border-bottom:1px solid #3f424d;">
-						<span style="font-weight:500; font-size:13px;">Flags</span>
-						<span style="color:#9397ab; font-size:11px;">{plural(blockers.length, 'blocker')}, {plural(flags.filter((x) => x.sev === 'warning').length, 'warning')}, {plural(flags.filter((x) => x.sev === 'positive').length, 'positive')}</span>
-					</div>
+					{@render sectionHead('Flags', `${plural(blockers.length, 'blocker')}, ${plural(flags.filter((x) => x.sev === 'warning').length, 'warning')}, ${plural(flags.filter((x) => x.sev === 'positive').length, 'positive')}`)}
 					{#each flags as f}
 						<div style="padding:8.4px 0 9px 11.2px; border-bottom:1px solid #232532; border-left:{f.sev === 'blocker' ? '2px solid #9184d9' : f.sev === 'warning' ? '2px solid #9397ab' : '2px solid #292b31'};">
 							<div style="display:flex; align-items:baseline; gap:8.4px;">
@@ -766,18 +753,8 @@
 				</div>
 
 				<div>
-					<div style="display:flex; align-items:baseline; gap:8.4px; padding-bottom:4px; border-bottom:1px solid #3f424d;">
-						<span style="font-weight:500; font-size:13px;">Hold period</span>
-						<span style="color:#9397ab; font-size:11px;">{cur.a.halten} years, rent held flat</span>
-					</div>
-					{#each holdRows as r}
-						{@const s = rowStyles(r.kind)}
-						<div style={s.row}>
-							<span style={s.label}>{r.k}</span>
-							<span style={s.note}>{r.n}</span>
-							<span style={s.val}>{r.v}</span>
-						</div>
-					{/each}
+					{@render sectionHead('Hold period', `${cur.a.halten} years, rent held flat`)}
+					{@render ledger(holdRows)}
 					<p style="margin:11.2px 0 0; color:#cfd3e5; font-size:12.5px; line-height:1.5; max-width:52ch;">{recoverSentence}</p>
 				</div>
 			</div>
